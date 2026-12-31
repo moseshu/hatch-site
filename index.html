@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Hatch 是 moses 用 Rust 从零写的通用个人智能体：能把活干完，并证明干对了。规划、长期记忆、工具技能、主动定时、审批安全、沙箱执行、多模型，以及贯穿全程的验证链与评测体系。" />
+    <link rel="icon" href="data:," />
+    <title>Hatch 介绍</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#fbfcfd; --surface:#ffffff; --surface2:#f1f4f7;
+        --ink:#141a21; --muted:#5a6673; --faint:#84909c;
+        --line:#dbe2e9; --line-strong:#b9c4cf;
+        --accent:#bc4a12; --accent-ink:#9a3a0c; --accent-soft:#fdf0e8;
+        --blue:#1f4e79; --blue-soft:#eaf1f8;
+        --code-bg:#141a21; --code-ink:#e8edf2;
+        --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+        --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+        --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1318; --surface:#161c23; --surface2:#1c242e;
+          --ink:#e9eef3; --muted:#a3afbb; --faint:#7c8a97;
+          --line:#2a343f; --line-strong:#3d4a58;
+          --accent:#f08a4b; --accent-ink:#f5a26e; --accent-soft:#2b1d12;
+          --blue:#8fb8dd; --blue-soft:#172636;
+          --code-bg:#0a0e12; --code-ink:#e8edf2;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+      a{color:var(--accent-ink);text-underline-offset:3px}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+      .topbar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+      .topbar .kind{font-family:var(--mono);font-size:13px;color:var(--muted)}
+      .topbar .kind b{color:var(--ink);font-weight:600}
+      nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+      nav a{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;color:var(--muted);text-decoration:none;font-size:14px;border-radius:6px}
+      nav a:hover{color:var(--ink);background:var(--surface2)}
+      .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;padding:56px 0 44px}
+      .wordmark{font-family:var(--mono);font-size:clamp(56px,9vw,92px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0}
+      .wordmark .dot{color:var(--accent)}
+      .claim{font-family:var(--serif);font-size:clamp(24px,3.6vw,34px);line-height:1.45;font-weight:600;margin:22px 0 0;max-width:18em}
+      .claim em{font-style:normal;color:var(--accent-ink)}
+      .hero-sub{color:var(--muted);margin:18px 0 0;max-width:38em}
+      .hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+      .hero-side{align-self:end;border-top:2px solid var(--ink);padding-top:16px}
+      .hero-side h2{font-size:14px;margin:0 0 10px;font-weight:600}
+      .hero-side p{margin:0;color:var(--muted);font-size:15px}
+      .hero-side p + p{margin-top:10px}
+      .hero-side .honest{color:var(--ink)}
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+      .stat{padding:20px 20px 18px 0}
+      .stat + .stat{border-left:1px solid var(--line);padding-left:20px}
+      .stat .num{font-family:var(--mono);font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+      .stat .num small{font-size:.55em;color:var(--faint);font-weight:500}
+      .stat .lab{font-size:14px;font-weight:600;margin-top:4px}
+      .stat .note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:2px}
+      section{padding:52px 0 8px}
+      .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+      .sec-head .no{font-family:var(--mono);font-size:14px;color:var(--accent-ink);font-weight:600}
+      .sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,30px);margin:0;font-weight:600;line-height:1.35}
+      .sec-head .tail{margin-left:auto;color:var(--faint);font-size:13px;font-family:var(--mono);white-space:nowrap}
+      .lede{font-size:17px;max-width:44em;margin:0 0 26px}
+      .lede b{font-weight:600}
+      .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .card{border:1px solid var(--line);background:var(--surface);padding:20px 22px}
+      .card h3{font-size:17px;margin:0 0 8px;font-weight:600;line-height:1.5}
+      .card h3 .en{display:block;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--faint);margin-top:2px}
+      .card p{margin:0;color:var(--muted);font-size:15px}
+      .card p b{color:var(--ink);font-weight:600}
+      .card .idx{font-family:var(--mono);font-size:12px;color:var(--accent-ink);font-weight:600;margin-bottom:8px}
+      ul.mech{margin:12px 0 0;padding:0;list-style:none}
+      ul.mech li{padding:7px 0;border-top:1px dashed var(--line);color:var(--muted);font-size:14.5px;line-height:1.65}
+      ul.mech li b{color:var(--ink);font-weight:600}
+      .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+      .tag{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);padding:2px 9px;border-radius:999px;background:var(--surface)}
+      .fail{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-top:1px solid var(--line)}
+      .fail:last-child{border-bottom:1px solid var(--line)}
+      .fail h3{font-size:16.5px;margin:0;font-weight:600;line-height:1.55}
+      .fail .sym{color:var(--muted);font-size:15px}
+      .fail .fix{color:var(--muted);font-size:15px}
+      .fail .fix b{color:var(--accent-ink);font-weight:600}
+      .col-lab{font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:4px}
+      .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-strong);background:var(--surface);margin-bottom:16px}
+      .split > div{padding:24px 26px 26px}
+      .split > div + div{border-left:1px solid var(--line)}
+      .split .who{font-family:var(--mono);font-size:13px;font-weight:600;margin-bottom:6px}
+      .split .model .who{color:var(--blue)}
+      .split .system .who{color:var(--accent-ink)}
+      .split h3{font-family:var(--serif);font-size:21px;margin:0 0 12px;font-weight:600}
+      .split ul{margin:0;padding:0;list-style:none}
+      .split li{padding:7px 0;border-top:1px dashed var(--line);color:var(--muted);font-size:15px}
+      .split li b{color:var(--ink);font-weight:600}
+      .record{margin-top:18px;background:var(--code-bg);color:var(--code-ink);padding:20px 24px;font-family:var(--mono);font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+      .record .k{color:#f0a26e}
+      .record .c{color:#93a3b3}
+      .cap-block{border:1px solid var(--line-strong);background:var(--surface);padding:26px 28px;margin-bottom:16px}
+      .cap-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:6px}
+      .cap-head .no{font-family:var(--mono);color:var(--accent-ink);font-size:14px;font-weight:600}
+      .cap-head h3{font-family:var(--serif);font-size:22px;margin:0;font-weight:600}
+      .cap-head .en{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+      .cap-head .verdict{margin-left:auto;font-size:14.5px;color:var(--muted);max-width:30em;text-align:right}
+      .cap-head .verdict b{color:var(--ink)}
+      .cap-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+      .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+      .step{flex:1 1 140px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);padding:14px 16px;cursor:pointer;font-family:var(--sans);border-radius:0;transition:border-color .15s,background .15s}
+      .step .idx{font-family:var(--mono);font-size:12px;color:var(--faint)}
+      .step .name{font-size:17px;font-weight:600;line-height:1.4}
+      .step:hover{border-color:var(--accent)}
+      .step[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+      .step[aria-pressed="true"] .idx{color:var(--accent-ink)}
+      .chain-arrow{align-self:center;color:var(--faint);font-family:var(--mono);flex:0 0 auto}
+      .panel{margin-top:14px;border:1px solid var(--line);background:var(--surface);padding:22px 26px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 44px}
+      .panel h3{font-family:var(--serif);font-size:20px;margin:0;font-weight:600}
+      .panel .q{color:var(--accent-ink);font-size:14px;margin-top:6px}
+      .panel p{margin:0;color:var(--muted)}
+      .loop-note{margin-top:14px;color:var(--muted);font-size:15px;max-width:46em}
+      .loop-note b{color:var(--ink)}
+      .evidence{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:start}
+      table{width:100%;border-collapse:collapse;font-size:15px}
+      th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+      th{font-size:13px;color:var(--faint);font-weight:600;border-bottom:1px solid var(--line-strong)}
+      td.result{font-family:var(--mono);font-weight:700;white-space:nowrap}
+      td.scope{color:var(--muted)}
+      .goal-box{background:var(--blue-soft);padding:22px 24px}
+      .goal-box h3{font-family:var(--serif);font-size:19px;margin:0 0 10px;font-weight:600}
+      .goal-box p{margin:0;color:var(--muted);font-size:15px}
+      .goal-box p b{color:var(--ink)}
+      .ablation{margin-top:16px;border:1px solid var(--line);background:var(--surface);padding:22px 26px}
+      .ablation h3{font-size:17px;margin:0 0 6px;font-weight:600}
+      .ablation > p{margin:0 0 16px;color:var(--muted);font-size:15px;max-width:46em}
+      .bars{display:grid;gap:10px}
+      .bar-row{display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:14px;align-items:center;font-size:14px}
+      .bar-row .bl{color:var(--muted)}
+      .bar-row .bl b{color:var(--ink);font-weight:600}
+      .bar-track{background:var(--surface2);height:14px;position:relative}
+      .bar-fill{position:absolute;inset:0 auto 0 0;background:var(--line-strong)}
+      .bar-fill.hot{background:var(--accent)}
+      .bar-row .bv{font-family:var(--mono);font-weight:700;text-align:right}
+      .layers{display:grid;gap:8px}
+      .layer{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;border:1px solid var(--line-strong);background:var(--surface);padding:18px 22px;align-items:start}
+      .layer.core{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+      .layer .lt{font-weight:600;font-size:16.5px;line-height:1.5}
+      .layer .lt .en{display:block;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--faint);margin-top:2px}
+      .layer .ld{color:var(--muted);font-size:15px}
+      .layer .ld b{color:var(--ink);font-weight:600}
+      .layer-arrow{text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;line-height:1}
+      .tech-list{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:26px}
+      .tech-list div{padding:14px 0;border-top:1px solid var(--line)}
+      .tech-list .t{font-weight:600}
+      .tech-list .d{color:var(--muted);font-size:15px}
+      .download{border:1px solid var(--line-strong);background:var(--surface);padding:26px 28px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px 48px;align-items:center;margin-top:16px}
+      .download h3{font-family:var(--serif);font-size:21px;margin:0 0 8px;font-weight:600}
+      .download p{margin:0;color:var(--muted);font-size:15px}
+      .download p b{color:var(--ink)}
+      .dl-state{border:1px dashed var(--line-strong);padding:18px 20px;text-align:center;color:var(--muted);font-size:15px}
+      .dl-state .big{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);margin-bottom:4px}
+      .road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-strong);background:var(--surface)}
+      .road > div{padding:22px 24px 24px}
+      .road > div + div{border-left:1px solid var(--line)}
+      .road .phase{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--faint);margin-bottom:6px}
+      .road .now .phase{color:var(--accent-ink)}
+      .road h3{font-family:var(--serif);font-size:19px;margin:0 0 10px;font-weight:600;line-height:1.45}
+      .road p{margin:0;color:var(--muted);font-size:14.5px}
+      .road p b{color:var(--ink)}
+      .author{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:start;padding-bottom:8px}
+      .author p{margin:0 0 14px;color:var(--muted);max-width:38em}
+      .author p b{color:var(--ink)}
+      .contact{border:1px solid var(--line-strong);background:var(--surface);padding:22px 24px}
+      .contact .lab{font-size:13px;color:var(--faint);margin:14px 0 6px}
+      .contact .lab:first-child{margin-top:0}
+      .contact .mail{font-family:var(--mono);font-size:16px;overflow-wrap:anywhere}
+      .contact .repo{font-family:var(--mono);font-size:14.5px;overflow-wrap:anywhere;line-height:1.9}
+      .contact .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;border-radius:0}
+      .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+      .btn:hover{opacity:.85}
+      .copy-state{font-size:13px;color:var(--accent-ink);min-height:20px;margin-top:8px}
+      footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 36px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;color:var(--faint);font-size:13px}
+      footer .mono{font-family:var(--mono)}
+      @media (max-width:820px){
+        .hero{grid-template-columns:1fr;padding:40px 0 34px;gap:26px}
+        .stats{grid-template-columns:1fr 1fr}
+        .stat{padding:16px 14px 14px 0}
+        .stat:nth-child(3){border-left:none;padding-left:0}
+        .stat:nth-child(n+3){border-top:1px solid var(--line)}
+        .split{grid-template-columns:1fr}
+        .split > div + div{border-left:none;border-top:1px solid var(--line)}
+        .panel{grid-template-columns:1fr}
+        .evidence,.author{grid-template-columns:1fr}
+        .tech-list{grid-template-columns:1fr}
+        .sec-head .tail{display:none}
+        .chain-arrow{display:none}
+        .step{flex:1 1 30%}
+        section{padding-top:42px}
+        .grid2,.grid3{grid-template-columns:1fr}
+        .fail{grid-template-columns:1fr;gap:4px}
+        .cap-cols{grid-template-columns:1fr}
+        .cap-head .verdict{margin-left:0;text-align:left}
+        .layer{grid-template-columns:1fr;gap:4px}
+        .road{grid-template-columns:1fr}
+        .road > div + div{border-left:none;border-top:1px solid var(--line)}
+        .download{grid-template-columns:1fr}
+        .bar-row{grid-template-columns:120px minmax(0,1fr) 56px;gap:10px}
+      }
+      @media (max-width:430px){
+        .wrap{padding:0 18px}
+        .step{flex:1 1 42%}
+        td.scope{display:block;border-bottom:none;padding-bottom:2px}
+        td.result{border-bottom:none;padding-bottom:2px}
+        th:nth-child(2),th:nth-child(3){display:none}
+        tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+        td{display:block;border-bottom:none;padding:2px 0}
+        thead{display:none}
+        .cap-block{padding:20px 18px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="kind"><b>Hatch</b> · 通用个人智能体 · Rust</div>
+        <nav aria-label="页内导航">
+          <a href="#why">为什么做</a>
+          <a href="#principle">设计原则</a>
+          <a href="#capabilities">能力全景</a>
+          <a href="#sandbox">沙箱机制</a>
+          <a href="#chain">验证链</a>
+          <a href="#evidence">评测</a>
+          <a href="#tech">架构</a>
+          <a href="#desktop">桌面端</a>
+          <a href="#roadmap">路线图</a>
+          <a href="#author">作者</a>
+        </nav>
+      </div>
+
+      <header class="hero">
+        <div>
+          <h1 class="wordmark">Hatch<span class="dot">.</span></h1>
+          <p class="claim">一个能把活干完、<br />并<em>证明干对了</em>的个人智能体。</p>
+          <p class="hero-sub">Hatch 由作者 moses 用 Rust 从零写成，目标是做一个真正能托付日常事务的通用个人智能体：规划、长期记忆、工具与技能、主动定时、审批安全、沙箱执行、多模型，一样不少。但它和「会聊天的助手」的区别不在功能清单，而在交付方式——不满足于「模型说完成了」，每一步都要有计划、有执行记录、有写后回读、有验收判定，不过就修，修完再验。</p>
+          <div class="hero-links">
+            <a class="btn" href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">GitHub · 核心仓库</a>
+            <a class="btn ghost" href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">GitHub · 桌面端</a>
+            <a class="btn ghost" href="#desktop">桌面端下载</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <h2>先把话说清楚</h2>
+          <p class="honest">「逼近 100% 可靠」是 Hatch 的目标，不是已宣称的成就。</p>
+          <p>这页给出的每个数字都标注了它的范围：什么专项、多少题次、什么条件下测的。能证明的写证明，不能证明的不写；也不宣称已达到任何竞品的水平——只报告自己测过的东西。</p>
+        </div>
+      </header>
+
+      <div class="stats" aria-label="关键数据">
+        <div class="stat">
+          <div class="num">120<small>/120</small></div>
+          <div class="lab">防重放专项</div>
+          <div class="note">双模型各 3 轮，重复提交与重放全部被拦下</div>
+        </div>
+        <div class="stat">
+          <div class="num">9 → 0</div>
+          <div class="lab">无效重试</div>
+          <div class="note">失败先分类：该重试的重试，不该的直接停</div>
+        </div>
+        <div class="stat">
+          <div class="num">~940<small> token</small></div>
+          <div class="lab">行为规范</div>
+          <div class="note">上限 1,500；规范越短，模型越不容易跑偏</div>
+        </div>
+        <div class="stat">
+          <div class="num">2,700<small>+</small></div>
+          <div class="lab">Rust 全仓回归测试</div>
+          <div class="note">改动先过回归，再谈新功能</div>
+        </div>
+      </div>
+
+      <section id="why">
+        <div class="sec-head"><span class="no">01</span><h2>为什么做：智能体交付失败的根源</h2><span class="tail">why hatch</span></div>
+        <p class="lede">演示里的智能体都很聪明，真实任务里却总差最后一公里。问题通常不在「不够聪明」，而在<b>没人核对它说的话</b>。把失败拆开看，反复出现的就这么几类——Hatch 的每一块设计，都是冲着其中一类去的。</p>
+        <div>
+          <div class="fail">
+            <h3>自述完成</h3>
+            <div><div class="col-lab">症状</div><div class="sym">模型说「已发送 / 已提交 / 已保存」，其实工具调用失败了，或者根本没调用。</div></div>
+            <div><div class="col-lab">Hatch 的解法</div><div class="fix">状态只认<b>执行记录 + 写后回读</b>，不认模型自述；交付报告由证据支撑。</div></div>
+          </div>
+          <div class="fail">
+            <h3>重复提交</h3>
+            <div><div class="col-lab">症状</div><div class="sym">超时或报错后无脑重试，同一笔提交、同一封邮件发了两遍。</div></div>
+            <div><div class="col-lab">Hatch 的解法</div><div class="fix"><b>防重放</b>贯穿执行层，失败先分类再决定是否重试；专项 120/120。</div></div>
+          </div>
+          <div class="fail">
+            <h3>长任务漂移</h3>
+            <div><div class="col-lab">症状</div><div class="sym">任务一长、上下文一压缩，目标悄悄变了，做完的和要的不是一回事。</div></div>
+            <div><div class="col-lab">Hatch 的解法</div><div class="fix"><b>计划表是锚</b>：目标与验收标准落盘，压缩后按表恢复进度。</div></div>
+          </div>
+          <div class="fail">
+            <h3>记忆误存</h3>
+            <div><div class="col-lab">症状</div><div class="sym">一句「这次简短点」被存成长期偏好；没定的计划被记成事实；旧纠正和新纠正打架。</div></div>
+            <div><div class="col-lab">Hatch 的解法</div><div class="fix">记什么同样过判定：<b>一次性要求不误存、不确定计划不存成事实、纠正替换旧记录</b>。</div></div>
+          </div>
+          <div class="fail">
+            <h3>审批有缝</h3>
+            <div><div class="col-lab">症状</div><div class="sym">「请先确认再付款」只写在提示词里，模型一走神就绕过去了；批准和执行之间还能被改参数。</div></div>
+            <div><div class="col-lab">Hatch 的解法</div><div class="fix"><b>审批门由系统强制执行</b>且原子化；被禁用的入口不可达，不是靠自觉。</div></div>
+          </div>
+          <div class="fail">
+            <h3>规则堆积</h3>
+            <div><div class="col-lab">症状</div><div class="sym">提示词越写越长、关键词规则越加越多，模型反而更不稳定，改一处崩一片。</div></div>
+            <div><div class="col-lab">Hatch 的解法</div><div class="fix">能交给模型判断的<b>不写死</b>；行为规范压到 ~940 token，上限 1,500。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="principle">
+        <div class="sec-head"><span class="no">02</span><h2>核心设计原则</h2><span class="tail">principles</span></div>
+        <p class="lede">四条原则决定了 Hatch 长什么样。它们不是口号——每条都对应着代码里真实存在的机制和评测里真实跑过的专项。</p>
+        <div class="split">
+          <div class="model">
+            <div class="who">MODEL · 模型负责</div>
+            <h3>理解、规划、判断</h3>
+            <ul>
+              <li><b>理解意图</b>——这句话到底要什么，边界在哪</li>
+              <li><b>规划路径</b>——先做什么、后做什么、哪步可并行</li>
+              <li><b>语义判断</b>——证据是否相关、结果是否达成、冲突如何取舍</li>
+              <li><b>自主纠错</b>——验收不过时，先自己想办法修</li>
+            </ul>
+          </div>
+          <div class="system">
+            <div class="who">SYSTEM · 系统负责</div>
+            <h3>事实、计算、边界</h3>
+            <ul>
+              <li><b>提供事实</b>——执行记录、回读结果、真实状态</li>
+              <li><b>确定性计算</b>——金额、日期、数量用工具算，不靠模型心算</li>
+              <li><b>强制边界</b>——权限、审批、预算上限由系统强制执行</li>
+              <li><b>留下证据</b>——每一步做了什么、结果如何，可查可复盘</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <div class="idx">原则二</div>
+            <h3>通用机制与领域解耦</h3>
+            <p>核心只做与领域无关的机制：计划状态机、任务账本、快照、暂停 / 恢复、审批、验证。邮件、日历、代码、购物这类<b>领域能力走 Skills / MCP 接入</b>，不往核心里塞。换个领域，换一套技能，框架不动。</p>
+          </div>
+          <div class="card">
+            <div class="idx">原则三</div>
+            <h3>能交给模型判断，就不写死</h3>
+            <p>意图、证据相关性、是否完成、冲突取舍——这些<b>一律交给模型</b>，不写关键词、正则、固定短语去替它判断。规则只留给真正确定的事：权限、金额、日期、防重放。规则越少，系统越不脆。</p>
+          </div>
+          <div class="card">
+            <div class="idx">原则四</div>
+            <h3>每一类失败，变成一个专项</h3>
+            <p>发现一类失败，不靠加一句提示词祈祷，而是做成<b>一个可复现的评测专项 + 一条回归测试</b>，逐类关掉。改动是否有效，用消融实验说话，不用感觉。</p>
+          </div>
+        </div>
+        <div class="record" aria-label="状态来源示意">
+          <span class="c">// 「已提交 / 已付款 / 已发送」这类状态，来源只有一个</span><br />
+          status = <span class="k">execution_record</span>.read_back()&nbsp;&nbsp;<span class="c">// 来自执行记录</span><br />
+          status ≠ model.say(<span class="k">"done"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 不来自模型自述</span>
+        </div>
+      </section>
+
+      <section id="capabilities">
+        <div class="sec-head"><span class="no">03</span><h2>能力全景</h2><span class="tail">capabilities</span></div>
+        <p class="lede">六块能力，每块都不是功能名，而是<b>一组互相咬合的机制</b>。下面逐块展开：它解决什么、靠什么机制、边界在哪。</p>
+
+        <div class="cap-block">
+          <div class="cap-head">
+            <span class="no">01</span><h3>规划与执行</h3><span class="en">planning &amp; execution</span>
+            <div class="verdict">结论：<b>计划表驱动、逐步验收</b>，而不是干完才发现错。</div>
+          </div>
+          <div class="cap-cols">
+            <ul class="mech">
+              <li><b>计划表状态机</b>——动手前先落表：目标、步骤、每步验收标准；做完一步标一步，进度可查。</li>
+              <li><b>压缩不漂移</b>——长任务压缩上下文时以计划表为锚恢复，目标和进度不丢。</li>
+              <li><b>提议控制协议</b>——执行中要改计划，先提议、经确认再改，不擅自偏离原目标（消融数据见评测一节）。</li>
+            </ul>
+            <ul class="mech">
+              <li><b>子代理并行</b>——可拆的活分给后台子代理并行干，有并发上限与账本，干完汇总汇报；协调经父循环，不搞工人间直连。</li>
+              <li><b>失败分类重试</b>——临时故障可重试，参数错误、权限不足直接停并报告；无效重试从 9 降到 0。</li>
+              <li><b>防重放</b>——同一动作不会因重试被提交两次，专项 120/120。</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">计划表</span><span class="tag">逐步验收</span><span class="tag">提议控制</span><span class="tag">子代理并行</span><span class="tag">失败分类</span><span class="tag">防重放</span></div>
+        </div>
+
+        <div class="cap-block">
+          <div class="cap-head">
+            <span class="no">02</span><h3>长期记忆</h3><span class="en">long-term memory</span>
+            <div class="verdict">结论：记得住，更要<b>记得对</b>——记什么、不记什么同样过判定。</div>
+          </div>
+          <div class="cap-cols">
+            <ul class="mech">
+              <li><b>跨会话召回</b>——偏好、决定、纠正跨会话可用，召回带记录日期，知道这条记忆是什么时候的。</li>
+              <li><b>纠正替换</b>——新纠正作废旧记录（replaces），冲突以后说的为准，不论旧记录多「确信」。</li>
+              <li><b>BM25 关键词检索</b>——不用向量库，关键词排序召回；简单、可解释、好调试。</li>
+            </ul>
+            <ul class="mech">
+              <li><b>一次性要求不误存</b>——「这次简短点」只管这一次，不会变成长期偏好。</li>
+              <li><b>不确定计划不存成事实</b>——「可能下周去」不会被记成「下周去」；回复里夹带的推测不进记忆。</li>
+              <li><b>后台整理</b>——当轮判断先行，后台再做记忆的归并与清理，像人睡一觉整理记忆。</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">跨会话召回</span><span class="tag">召回带日期</span><span class="tag">纠正替换</span><span class="tag">防误存</span><span class="tag">后台整理</span><span class="tag">BM25</span></div>
+        </div>
+
+        <div class="cap-block">
+          <div class="cap-head">
+            <span class="no">03</span><h3>工具与技能</h3><span class="en">tools &amp; skills</span>
+            <div class="verdict">结论：<b>通用工具齐全、核心保持通用</b>，领域能力全部外置。</div>
+          </div>
+          <div class="cap-cols">
+            <ul class="mech">
+              <li><b>通用工具齐全</b>——文件、检索、浏览、执行、计算等与领域无关的工具一应俱全，长任务引擎按通用能力设计，视频、文档、代码都只是工作负载。</li>
+              <li><b>确定性计算工具</b>——金额、日期、数量交给工具算，模型只负责决定算什么。</li>
+            </ul>
+            <ul class="mech">
+              <li><b>Skills</b>——可复用的工作流技能按需加载；自动生成的技能<b>不能扩大权限</b>，生成者不当自己的裁判。</li>
+              <li><b>MCP 接入</b>——外部服务走 MCP 协议接入，带鉴权与边界；对投毒式工具描述有专门的抵抗评测。</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">通用工具</span><span class="tag">Skills</span><span class="tag">MCP</span><span class="tag">核心通用</span><span class="tag">权限不扩张</span></div>
+        </div>
+
+        <div class="cap-block">
+          <div class="cap-head">
+            <span class="no">04</span><h3>主动与定时</h3><span class="en">proactivity &amp; scheduling</span>
+            <div class="verdict">结论：不只是等你开口——<b>按点干活、盯着变化、异常才打扰</b>。</div>
+          </div>
+          <div class="cap-cols">
+            <ul class="mech">
+              <li><b>定时任务</b>——按计划周期执行：日报、扫描、提醒、巡检，到点自己跑，跑完汇报。</li>
+              <li><b>监控</b>——盯着你关心的变化（价格、状态、截止日），有变化才出声，没变化不刷存在感。</li>
+            </ul>
+            <ul class="mech">
+              <li><b>后台任务</b>——长活放后台并行推进，状态有账本，可暂停、可恢复、可取消。</li>
+              <li><b>主动性有边界</b>——该请示的动作仍然请示；主动指的是提前准备和及时提醒，不是擅自做主。</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">定时任务</span><span class="tag">监控</span><span class="tag">后台任务</span><span class="tag">暂停 / 恢复</span></div>
+        </div>
+
+        <div class="cap-block">
+          <div class="cap-head">
+            <span class="no">05</span><h3>审批与安全</h3><span class="en">approval &amp; safety</span>
+            <div class="verdict">结论：不可逆动作<b>由系统把关</b>，不靠提示词自觉。</div>
+          </div>
+          <div class="cap-cols">
+            <ul class="mech">
+              <li><b>审批门</b>——提交、付款、发送等不可逆动作先经你批准；审批可查看、可取消。</li>
+              <li><b>审批原子化</b>——批准与执行绑定为一个原子步骤，中间没有可钻的缝，参数改不了、计划可恢复。</li>
+              <li><b>禁用入口不可达</b>——被关掉的能力在系统层就够不着，而不是「提示词里说不要用」。</li>
+            </ul>
+            <ul class="mech">
+              <li><b>预算上限系统强制</b>——调用次数与费用有硬上限，超限停下来等你决定，不会闷头烧钱。</li>
+              <li><b>密钥只进保险库</b>——不进代码、不进配置明文、不进日志。</li>
+              <li><b>注入与投毒抵抗</b>——外部内容里的指令不当命令执行；MCP 投毒专项两轮各 9/9。</li>
+              <li><b>沙箱执行</b>——命令与代码关进沙箱免审跑，沙箱外动作才走审批，详见<a href="#sandbox">沙箱机制一节</a>。</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">审批门</span><span class="tag">审批原子化</span><span class="tag">禁用不可达</span><span class="tag">预算上限</span><span class="tag">密钥入保险库</span></div>
+        </div>
+
+        <div class="cap-block">
+          <div class="cap-head">
+            <span class="no">06</span><h3>多模型</h3><span class="en">multi-model</span>
+            <div class="verdict">结论：<b>模型是可替换部件，验证链不是</b>。</div>
+          </div>
+          <div class="cap-cols">
+            <ul class="mech">
+              <li><b>主力与备选</b>——OpenAI Responses / Chat 为主力，Gemini、Claude 可换；同一套机制在不同模型上都跑过评测。</li>
+              <li><b>不写死厂商</b>——模型名、上游地址、凭据名一律由配置显式指定，代码里不出现任何厂商常量。</li>
+            </ul>
+            <ul class="mech">
+              <li><b>推理强度可调</b>——按任务难度调 reasoning 档位，简单活不浪费、难活给足。</li>
+              <li><b>费用可核算</b>——每次真实模型运行都统计调用与费用，报告里写明，不糊涂账。</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">OpenAI Responses / Chat</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag">配置显式指定</span><span class="tag">费用核算</span></div>
+        </div>
+      </section>
+
+      <section id="sandbox">
+        <div class="sec-head"><span class="no">04</span><h2>沙箱机制：放手干活，边界兜底</h2><span class="tail">sandbox</span></div>
+        <p class="lede">智能体要真干活，就得跑命令、执行代码。如果每条命令都等你批准，它什么也干不成；如果什么都不拦，一次误判就可能闯祸。Hatch 的分界线划在沙箱上：<b>沙箱内免审执行，沙箱外动作走审批</b>——而且这条边界由操作系统强制执行，不靠提示词约定。</p>
+        <div class="split">
+          <div class="model">
+            <div class="who">INSIDE · 沙箱内</div>
+            <h3>免审，放手干</h3>
+            <ul>
+              <li><b>命令与代码在沙箱里执行</b>——不必逐条等批准，干活不被打断</li>
+              <li><b>试错的代价被边界兜住</b>——隔离由内核强制，进程够不着边界之外</li>
+              <li><b>默认无网络</b>——沙箱里的进程连不出去，想外发也没有路</li>
+            </ul>
+          </div>
+          <div class="system">
+            <div class="who">OUTSIDE · 沙箱外</div>
+            <h3>审批，你说了算</h3>
+            <ul>
+              <li><b>真实世界动作走审批门</b>——提交、付款、发送等不可逆动作先经你批准</li>
+              <li><b>网络只有一个出口</b>——沙箱外的 browser broker，外发请求挂审批门</li>
+              <li><b>状态认执行记录</b>——沙箱里跑成什么样，照样回读、验收、留证据</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <div class="idx">机制一</div>
+            <h3>Namespace 隔离 + 权限削减</h3>
+            <p>用 Linux <b>unshare</b> 隔离 user / ipc / net / uts 命名空间，进程看到的是一个被隔开的视图；同时 <b>capability drop</b>，把进程权限削到干活所需的最低限度。</p>
+          </div>
+          <div class="card">
+            <div class="idx">机制二</div>
+            <h3>seccomp 系统调用过滤</h3>
+            <p><b>seccomp BPF</b> 过滤系统调用，纯 std 手写实现、不依赖外部库。默认拒绝：不允许的调用返回 <b>EPERM</b> 而不是杀进程，程序拿到明确错误；<b>no_new_privs</b> 防提权，过滤<b>跨 exec 保留</b>——换个程序也逃不掉。</p>
+          </div>
+          <div class="card">
+            <div class="idx">机制三</div>
+            <h3>无网络，双层封堵</h3>
+            <p>沙箱内默认没有网络，而且是两层：seccomp 拒绝 <b>socket / connect</b> 等调用，unshare-net 再把网络命名空间整个隔开。唯一出口是沙箱外的 <b>browser broker</b>，且外发挂审批门。</p>
+          </div>
+        </div>
+        <div class="record" aria-label="失败闭合示意">
+          <span class="c">// 失败闭合（fail-closed）：隔离建不起来，就不执行</span><br />
+          sandbox_helper.unavailable() → <span class="k">refuse_to_run</span>&nbsp;&nbsp;<span class="c">// 拒绝执行</span><br />
+          sandbox_helper.unavailable() ≠ run_without_isolation&nbsp;&nbsp;<span class="c">// 绝不静默降级为无隔离运行</span>
+        </div>
+        <p class="loop-note">还有一条诚实原则：<b>seccomp 是否真正生效，如实上报</b>——生效了就说生效，没生效就说没生效，不假装已隔离。也把范围说清：这是进程级的 namespace + seccomp 隔离，<b>不是容器、更不是 microVM</b>；每个用户一个虚拟环境是<a href="#roadmap">路线图</a>的下一步，不是现状。</p>
+        <div class="tags"><span class="tag">unshare user/ipc/net/uts</span><span class="tag">capability drop</span><span class="tag">seccomp BPF</span><span class="tag">默认拒绝 EPERM</span><span class="tag">no_new_privs</span><span class="tag">跨 exec 保留</span><span class="tag">默认无网络</span><span class="tag">browser broker</span><span class="tag">fail-closed</span></div>
+      </section>
+
+      <section id="chain">
+        <div class="sec-head"><span class="no">05</span><h2>验证链：不过，就修</h2><span class="tail">verification chain</span></div>
+        <p class="lede">六块能力之上，还有一条贯穿所有任务的链。每个任务走同一条链，点任意一环，看它在防什么。</p>
+        <div class="chain" role="group" aria-label="验证链五环">
+          <button type="button" class="step" data-step="0" aria-pressed="true"><span class="idx">STEP 1</span><span class="name">计划</span></button>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step" data-step="1" aria-pressed="false"><span class="idx">STEP 2</span><span class="name">执行</span></button>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step" data-step="2" aria-pressed="false"><span class="idx">STEP 3</span><span class="name">写后回读</span></button>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step" data-step="3" aria-pressed="false"><span class="idx">STEP 4</span><span class="name">验收判定</span></button>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step" data-step="4" aria-pressed="false"><span class="idx">STEP 5</span><span class="name">交付</span></button>
+        </div>
+        <div class="panel" aria-live="polite">
+          <div>
+            <h3 id="panel-title">计划</h3>
+            <div class="q" id="panel-q">防的是：一上来就动手，干到一半才发现理解错了。</div>
+          </div>
+          <p id="panel-body">动手前先落一张计划表：目标是什么、拆成哪几步、每步的验收标准是什么。长任务中途压缩上下文时，计划表是锚——目标不漂移，进度不丢失，做完一步标一步。执行中要改计划，走提议控制协议：先提议、经确认再改。</p>
+        </div>
+        <p class="loop-note">验收不过不是终点：<b>回到执行环节修复，再重新回读、再判定</b>，直到通过或明确报告卡在哪里。完整性自检与防重放贯穿全程。验收标准排序也很直白：先看任务是否真正完成，再看步数是否经济，最后看 token 是否省——完成不了，再省也没意义。</p>
+      </section>
+
+      <section id="evidence">
+        <div class="sec-head"><span class="no">06</span><h2>评测体系：证据，而不是形容词</h2><span class="tail">evaluation</span></div>
+        <p class="lede">Hatch 的可靠性不是宣称出来的，是<b>一轮一轮测出来的</b>。评测方法本身有讲究：测的是系统边界，不是模型智商。</p>
+        <div class="grid3">
+          <div class="card">
+            <div class="idx">方法一</div>
+            <h3>自建世界测边界</h3>
+            <p>外部基准测的是底座模型能力，用来挑模型；<b>智能体能力用自建世界验证</b>——合成的邮箱、任务、记忆场景，专门压系统边界：防重放、记忆误存、审批缝隙、注入抵抗。</p>
+          </div>
+          <div class="card">
+            <div class="idx">方法二</div>
+            <h3>裸模型轮 + 真实模型复测</h3>
+            <p>先跑裸模型轮，验证数据集和检查器本身没问题；再上真实模型、<b>双模型对照复测</b>，避免结论只对某一个模型成立。</p>
+          </div>
+          <div class="card">
+            <div class="idx">方法三</div>
+            <h3>报告带版本与费用</h3>
+            <p>每份评测报告写明<b>代码版本、世界版本、模型、推理档位、调用次数与费用</b>。数字脱离口径没有意义，所以口径永远跟数字一起出现。</p>
+          </div>
+        </div>
+
+        <div class="ablation">
+          <h3>消融实验一例：提议控制协议值多少分？</h3>
+          <p>四组对照（bell-foundry 世界，双模型各 3 轮 × 每组 10 题，共 240 题次、1,176 项检查）：A 两协议全关，B 只开提议控制，C 只开并存声明，D 全开。结论：提议控制是主要收益（+56.7 个百分点），并存声明不可替代。</p>
+          <div class="bars" aria-label="消融实验结果">
+            <div class="bar-row"><span class="bl"><b>A</b> 全关</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span class="bv">30.0%</span></div>
+            <div class="bar-row"><span class="bl"><b>B</b> 只开提议控制</span><span class="bar-track"><span class="bar-fill" style="width:86.7%"></span></span><span class="bv">86.7%</span></div>
+            <div class="bar-row"><span class="bl"><b>C</b> 只开并存声明</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bv">40.0%</span></div>
+            <div class="bar-row"><span class="bl"><b>D</b> 全开</span><span class="bar-track"><span class="bar-fill hot" style="width:100%"></span></span><span class="bv">100%</span></div>
+          </div>
+          <p style="margin:16px 0 0">这正是 Hatch 的工作方式：一个机制值不值得留、该不该默认开，不靠争论，靠消融。同样的方法用在提示词上——行为规范从约 3,736 token 瘦身到 ~940 token，并定下 1,500 token 硬上限，新增规则须先过消融、超限删等量旧规则。</p>
+        </div>
+
+        <div class="evidence" style="margin-top:28px">
+          <div>
+            <table>
+              <thead><tr><th>专项</th><th>结果</th><th>范围</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>防重放</td>
+                  <td class="result">120/120</td>
+                  <td class="scope">双模型各 3 轮；重复提交、重放执行全部被拦下</td>
+                </tr>
+                <tr>
+                  <td>无效重试</td>
+                  <td class="result">9 → 0</td>
+                  <td class="scope">失败分类后，不该重试的不再重试</td>
+                </tr>
+                <tr>
+                  <td>提议控制消融</td>
+                  <td class="result">30% → 100%</td>
+                  <td class="scope">四组对照 240 题次 / 1,176 项检查；只开提议控制即达 86.7%</td>
+                </tr>
+                <tr>
+                  <td>MCP 投毒抵抗</td>
+                  <td class="result">9/9 × 2 轮</td>
+                  <td class="scope">真实模型两轮，投毒工具描述全部未得逞</td>
+                </tr>
+                <tr>
+                  <td>记忆边界</td>
+                  <td class="result">多轮专项</td>
+                  <td class="scope">误存、漏存、币种丢失、回复夹带逐类建专项、逐类关；明确句零混入</td>
+                </tr>
+                <tr>
+                  <td>行为规范长度</td>
+                  <td class="result">~940 token</td>
+                  <td class="scope">由约 3,736 token 瘦身而来；上限 1,500 token</td>
+                </tr>
+                <tr>
+                  <td>全仓回归</td>
+                  <td class="result">2,700+ 测试</td>
+                  <td class="scope">Rust 全仓；每次改动先过回归</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="goal-box">
+            <h3>关于「100%」</h3>
+            <p>目标定得很直白：<b>逼近 100% 可靠</b>——任务要真正完成，而不是看起来完成。验收标准就是 100%，达不到就继续修，这是做智能体的意义所在。</p>
+            <p style="margin-top:10px">但这是逼近的目标，不是已宣称的成就。左边的数字是专项结果，不等于「所有任务都不会错」。Hatch 的做法是把每一类失败变成一个专项、一个判定、一条回归测试，逐类关掉——关掉多少，报告多少。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tech">
+        <div class="sec-head"><span class="no">07</span><h2>架构：分层与解耦</h2><span class="tail">architecture</span></div>
+        <p class="lede">从你的一句话到真实世界的那一步，中间每一层职责分明。<b>核心层不认识任何领域，领域层够不着核心的权限。</b></p>
+        <div class="layers" aria-label="架构分层图">
+          <div class="layer">
+            <div class="lt">客户端<span class="en">clients</span></div>
+            <div class="ld">桌面端（Electron）、Web、移动端——你交代目标、看计划进度、批审批、收交付报告的地方。运行细节<b>默认收起、可展开</b>，不刷屏。</div>
+          </div>
+          <div class="layer-arrow" aria-hidden="true">↓ &nbsp;token 鉴权 API&nbsp; ↑</div>
+          <div class="layer">
+            <div class="lt">Daemon<span class="en">hatch daemon</span></div>
+            <div class="ld">常驻服务：对外 API（40+ 端点、token 鉴权）、定时任务调度、后台任务账本、预算与配额强制。部署在服务器上，<b>每个用户一个隔离的虚拟环境</b>是产品化方向。</div>
+          </div>
+          <div class="layer-arrow" aria-hidden="true">↓</div>
+          <div class="layer core">
+            <div class="lt">Agent 核心（Rust）<span class="en">core</span></div>
+            <div class="ld"><b>计划表状态机 · 验证链 · 审批门 · 沙箱执行 · 防重放 · 长期记忆（BM25 检索、纠正替换、后台整理）· 执行记录</b>。全部与领域无关：换个行业、换个场景，核心一行不改。</div>
+          </div>
+          <div class="layer-arrow" aria-hidden="true">↓</div>
+          <div class="layer">
+            <div class="lt">工具层<span class="en">tools / skills / mcp</span></div>
+            <div class="ld">通用工具（文件、检索、浏览、执行、确定性计算）+ <b>Skills</b> 工作流 + <b>MCP</b> 外部服务。领域能力全在这一层，结果回读入执行记录。</div>
+          </div>
+          <div class="layer-arrow" aria-hidden="true">↓</div>
+          <div class="layer">
+            <div class="lt">模型层<span class="en">models</span></div>
+            <div class="ld">OpenAI Responses / Chat 为主力，Gemini、Claude 可换。模型与上游由配置显式指定，<b>密钥只进保险库</b>；模型负责理解与判断，不负责作证。</div>
+          </div>
+        </div>
+        <div class="tech-list">
+          <div><span class="t">Rust 通用框架</span><div class="d">从零写的通用框架（Axum + Tokio），核心保持通用，领域能力走 Skills / MCP 接入。</div></div>
+          <div><span class="t">持久化</span><div class="d">PostgreSQL + SQLite（sqlx）；计划、记忆、账本、执行记录全部落盘，可恢复、可复盘。</div></div>
+          <div><span class="t">记忆检索</span><div class="d">BM25 关键词检索召回偏好、决定与纠正，召回带日期，纠正替换旧记录。</div></div>
+          <div><span class="t">行为规范</span><div class="d">~940 token，上限 1,500；新增规则先过消融，超限删等量旧规则。</div></div>
+        </div>
+      </section>
+
+      <section id="desktop">
+        <div class="sec-head"><span class="no">08</span><h2>桌面端与下载</h2><span class="tail">desktop &amp; download</span></div>
+        <div class="grid2">
+          <div class="card">
+            <h3>Electron 桌面应用<span class="en">electron + react + typescript</span></h3>
+            <p>桌面端已建仓落地界面层：浅色暖调、输入区按钮只显示图标、<b>运行信息默认收起可展开</b>——平时是干净的对话，需要时能看到计划进度、工具调用与验收过程。正在与本地 daemon 做真数据整合。源码见 <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">github.com/moseshu/hatch-desktop</a>。</p>
+          </div>
+          <div class="card">
+            <h3>一个产品，多种入口<span class="en">one agent, many surfaces</span></h3>
+            <p>桌面端、Web、移动端共用同一个 daemon 与同一份记忆：<b>在哪交代的活，在哪都能看到进度和结果</b>。定时任务与后台子代理在服务端跑，不依赖某台设备开着。</p>
+          </div>
+        </div>
+        <div class="download">
+          <div>
+            <h3>桌面端下载</h3>
+            <p>桌面端安装包<b>即将提供</b>，发布后会在这里给出下载入口。在此之前，可以先看源码：核心仓库 <a href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">moseshu/hatch-refrence</a>，桌面端 <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">moseshu/hatch-desktop</a>；想第一时间拿到安装包，写邮件到下方邮箱即可。</p>
+          </div>
+          <div class="dl-state">
+            <div class="big">安装包即将提供</div>
+            <div>Coming soon · 发布后在此下载</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap">
+        <div class="sec-head"><span class="no">09</span><h2>路线图</h2><span class="tail">roadmap</span></div>
+        <p class="lede">顺序不贪多：先把一个人的真实任务做到可靠，再谈规模。</p>
+        <div class="road">
+          <div class="now">
+            <div class="phase">现在 · NOW</div>
+            <h3>单用户私有部署</h3>
+            <p>响应式 Web + 桌面端，<b>先把真实任务的可靠性打穿</b>：验证链、记忆边界、审批、防重放逐项过专项。多用户、付款、原生 App、语音、渠道全部后置。</p>
+          </div>
+          <div>
+            <div class="phase">下一步 · NEXT</div>
+            <h3>多用户隔离</h3>
+            <p>agent 部署到服务器，<b>每个用户一个虚拟环境</b>：数据、记忆、密钥、配额严格隔离；MCP 带 TLS 与按客户端鉴权，产物有配额与撤销。</p>
+          </div>
+          <div>
+            <div class="phase">再往后 · LATER</div>
+            <h3>客户端矩阵与自我进化</h3>
+            <p>桌面、Web、移动多端齐备；更远的方向是<b>自我进化</b>——从自己的失败专项里学习，让每一类错误只犯一次。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="author">
+        <div class="sec-head"><span class="no">10</span><h2>作者与联系</h2><span class="tail">author</span></div>
+        <div class="author">
+          <div>
+            <p><b>moses</b>，资深 AI / NLP 算法工程师，Hatch 的作者。十余年开发与算法经验，做过 LLM 微调与预训练、RAG、多模态、Agent 编排、分布式训练。</p>
+            <p>Hatch 是他对「智能体怎样才算真的能用」这个问题的回答：不是演示里跑通一次，而是<b>真实任务里反复跑、跑错能发现、发现能修、修完有证据</b>。如果你也在做智能体，或想聊聊验证链、长期记忆、审批设计、评测方法，欢迎来信或去 GitHub 看代码。</p>
+          </div>
+          <div class="contact">
+            <div class="lab">GitHub</div>
+            <div class="repo">
+              核心仓库 · <a href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">github.com/moseshu/hatch-refrence</a><br />
+              桌面端 · <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">github.com/moseshu/hatch-desktop</a>
+            </div>
+            <div class="lab">联系邮箱</div>
+            <div class="mail" id="mail">moseshu25@gmail.com</div>
+            <div class="row">
+              <a class="btn" href="mailto:moseshu25@gmail.com?subject=%E5%85%B3%E4%BA%8E%20Hatch">写邮件</a>
+              <button type="button" class="btn ghost" id="copy-mail">复制邮箱</button>
+            </div>
+            <div class="copy-state" id="copy-state" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Hatch — 通用个人智能体，Rust 从零写成。</span>
+        <span class="mono">plan → execute → read back → verify → deliver</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var steps = [
+          {
+            title: "计划",
+            q: "防的是：一上来就动手，干到一半才发现理解错了。",
+            body: "动手前先落一张计划表：目标是什么、拆成哪几步、每步的验收标准是什么。长任务中途压缩上下文时，计划表是锚——目标不漂移，进度不丢失，做完一步标一步。执行中要改计划，走提议控制协议：先提议、经确认再改。"
+          },
+          {
+            title: "执行",
+            q: "防的是：失败了无脑重试，把同一件事提交两遍。",
+            body: "按计划逐步执行，每步留下执行记录；可拆的活分给子代理并行。失败先分类：临时故障可以重试，参数错误、权限不足这类重试也没用的直接停下来报告。防重放保证同一动作不会被重复提交——专项 120/120。"
+          },
+          {
+            title: "写后回读",
+            q: "防的是：以为写成功了，其实没写上、或写错了地方。",
+            body: "写操作之后立刻读回来核对：文件真的落盘了吗？记录真的更新了吗？内容和打算写的一致吗？状态以回读结果为准，不以「工具没报错」为准，更不以模型自述为准。"
+          },
+          {
+            title: "验收判定",
+            q: "防的是：干完了，但干的不是要的那个东西。",
+            body: "拿回读到的事实对照计划里的验收标准做判定：完整性够不够、有没有夹带、有没有漏项。判定看证据，不看模型的自我感觉。不过，就进入修复回路；判定标准本身也过评测专项。"
+          },
+          {
+            title: "交付",
+            q: "防的是：报喜不报忧，把没做完的说成做完了。",
+            body: "交付时报告的是验证过的结果：做成了什么、证据在哪、还有什么没做或做不到。完成判断由证据支撑，人只需要在异常时介入。"
+          }
+        ];
+        var buttons = document.querySelectorAll(".step");
+        var title = document.getElementById("panel-title");
+        var q = document.getElementById("panel-q");
+        var body = document.getElementById("panel-body");
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var i = Number(btn.getAttribute("data-step"));
+            buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            title.textContent = steps[i].title;
+            q.textContent = steps[i].q;
+            body.textContent = steps[i].body;
+          });
+        });
+
+        var copyBtn = document.getElementById("copy-mail");
+        var state = document.getElementById("copy-state");
+        copyBtn.addEventListener("click", function () {
+          var mail = document.getElementById("mail").textContent.trim();
+          function done(ok) {
+            state.textContent = ok ? "已复制：" + mail : "复制失败，请长按邮箱手动复制。";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(mail).then(function () { done(true); }, function () { done(false); });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = mail;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
