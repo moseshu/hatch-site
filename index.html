@@ -4,9 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Hatch 是 Moses 用 Rust 从零写的通用个人智能体：能把活干完，并证明干对了。规划、长期记忆、工具技能、主动定时、审批安全、沙箱执行、多模型，以及贯穿全程的验证链与评测体系。" />
+    <meta name="description" content="Hatch 是 Moses 用 Rust 从零写的通用个人智能体：能把活干完，并证明干对了。规划、长期记忆、工具与技能、主动定时、审批安全、沙箱执行、多模型，以及贯穿全程的验证链与评测体系。Hatch is a general-purpose personal agent written from scratch in Rust by Moses — it gets the work done and proves it did it right, with planning, long-term memory, tools and skills, proactive scheduling, an approval gate, sandboxed execution, multiple models, and a verification chain backed by systematic evaluation." />
+    <meta name="keywords" content="Hatch, personal agent, AI agent, Rust, verification chain, sandbox, approval gate, long-term memory, memory boundary, agent evaluation, 个人智能体, 智能体, 验证链, 沙箱, 审批, 长期记忆" />
+    <meta name="author" content="Moses" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://moseshu.github.io/hatch-site/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://moseshu.github.io/hatch-site/" />
+    <link rel="alternate" hreflang="en" href="https://moseshu.github.io/hatch-site/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://moseshu.github.io/hatch-site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hatch" />
+    <meta property="og:title" content="Hatch — A personal agent that gets the work done and proves it did it right" />
+    <meta property="og:description" content="A general-purpose personal agent written from scratch in Rust by Moses: planning, long-term memory, tools and skills, proactive scheduling, an approval gate, sandboxed execution, multiple models, and a verification chain backed by systematic evaluation. 通用个人智能体：能把活干完，并证明干对了。" />
+    <meta property="og:url" content="https://moseshu.github.io/hatch-site/" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Hatch — A personal agent that gets the work done and proves it did it right" />
+    <meta name="twitter:description" content="Written from scratch in Rust by Moses: planning, long-term memory, an approval gate, sandboxed execution, and a verification chain backed by systematic evaluation." />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hatch","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, Web","description":"A general-purpose personal agent written from scratch in Rust: planning, long-term memory, tools and skills, proactive scheduling, an approval gate, sandboxed execution, multiple models, and a verification chain backed by systematic evaluation.","url":"https://moseshu.github.io/hatch-site/","codeRepository":"https://github.com/moseshu/hatch-refrence","author":{"@type":"Person","name":"Moses","url":"https://github.com/moseshu"},"inLanguage":["zh-CN","en"]}
+    </script>
     <link rel="icon" href="data:," />
-    <title>Hatch 介绍</title>
+    <title>Hatch — 通用个人智能体 | A personal agent that proves its work</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -224,147 +244,166 @@
         thead{display:none}
         .cap-block{padding:20px 18px}
       }
+
+      .top-right{display:contents}
+      .topbar .kind{order:1;flex:1 1 auto;min-width:0}
+      .lang-toggle{order:2;flex:0 0 auto;margin-left:auto;display:inline-flex;border:1px solid var(--line-strong);background:var(--surface)}
+      .topbar nav{order:3;flex-basis:100%}
+      .lang-toggle button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--sans);font-size:13.5px;font-weight:600;min-height:36px;padding:6px 14px;cursor:pointer}
+      .lang-toggle button + button{border-left:1px solid var(--line)}
+      .lang-toggle button:hover{color:var(--ink)}
+      .lang-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+      body[data-lang="en"]{line-height:1.65;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"DejaVu Sans",sans-serif}
+      body[data-lang="en"] .claim,body[data-lang="en"] .sec-head h2,body[data-lang="en"] .split h3,body[data-lang="en"] .cap-head h3,body[data-lang="en"] .panel h3,body[data-lang="en"] .goal-box h3,body[data-lang="en"] .download h3,body[data-lang="en"] .road h3,body[data-lang="en"] .dl-state .big{font-family:Georgia,"Times New Roman","DejaVu Serif",serif}
+      body[data-lang="en"] .sec-head .tail,body[data-lang="en"] .cap-head .en{display:none}
+      body[data-lang="en"] .claim{max-width:20em}
     </style>
   </head>
   <body>
     <div class="wrap">
       <div class="topbar">
-        <div class="kind"><b>Hatch</b> · 通用个人智能体 · Rust</div>
-        <nav aria-label="页内导航">
-          <a href="#why">为什么做</a>
-          <a href="#principle">设计原则</a>
-          <a href="#capabilities">能力全景</a>
-          <a href="#sandbox">沙箱机制</a>
-          <a href="#chain">验证链</a>
-          <a href="#evidence">评测</a>
-          <a href="#tech">架构</a>
-          <a href="#desktop">桌面端</a>
-          <a href="#roadmap">路线图</a>
-          <a href="#author">作者</a>
+        <div class="kind" data-i18n="k1"><b>Hatch</b> · 通用个人智能体 · Rust</div>
+        <div class="top-right">
+        <nav aria-label="页内导航" data-aria="a1">
+          <a href="#why" data-i18n="k2">为什么做</a>
+          <a href="#principle" data-i18n="k3">设计原则</a>
+          <a href="#capabilities" data-i18n="k4">能力全景</a>
+          <a href="#sandbox" data-i18n="k5">沙箱机制</a>
+          <a href="#chain" data-i18n="k6">验证链</a>
+          <a href="#evidence" data-i18n="k7">评测</a>
+          <a href="#tech" data-i18n="k8">架构</a>
+          <a href="#desktop" data-i18n="k9">桌面端</a>
+          <a href="#roadmap" data-i18n="k10">路线图</a>
+          <a href="#author" data-i18n="k11">作者</a>
         </nav>
+        <div class="lang-toggle" role="group" aria-label="Language / 语言">
+          <button type="button" id="lang-zh" aria-pressed="true">中文</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+        </div>
       </div>
 
       <header class="hero">
         <div>
           <h1 class="wordmark">Hatch<span class="dot">.</span></h1>
-          <p class="claim">一个能把活干完、<br />并<em>证明干对了</em>的个人智能体。</p>
-          <p class="hero-sub">Hatch 由作者 Moses 用 Rust 从零写成，目标是做一个真正能托付日常事务的通用个人智能体：规划、长期记忆、工具与技能、主动定时、审批安全、沙箱执行、多模型，一样不少。但它和「会聊天的助手」的区别不在功能清单，而在交付方式——不满足于「模型说完成了」，每一步都要有计划、有执行记录、有写后回读、有验收判定，不过就修，修完再验。</p>
+          <p class="claim" data-i18n="k12">一个能把活干完、<br />并<em>证明干对了</em>的个人智能体。</p>
+          <p class="hero-sub" data-i18n="k13">Hatch 由作者 Moses 用 Rust 从零写成，目标是做一个真正能托付日常事务的通用个人智能体：规划、长期记忆、工具与技能、主动定时、审批安全、沙箱执行、多模型，一样不少。但它和「会聊天的助手」的区别不在功能清单，而在交付方式——不满足于「模型说完成了」，每一步都要有计划、有执行记录、有写后回读、有验收判定，不过就修，修完再验。</p>
           <div class="hero-links">
-            <a class="btn" href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">GitHub · 核心仓库</a>
-            <a class="btn ghost" href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">GitHub · 桌面端</a>
-            <a class="btn ghost" href="#desktop">桌面端下载</a>
+            <a class="btn" href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener" data-i18n="k14">GitHub · 核心仓库</a>
+            <a class="btn ghost" href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener" data-i18n="k15">GitHub · 桌面端</a>
+            <a class="btn ghost" href="#desktop" data-i18n="k16">桌面端下载</a>
           </div>
         </div>
         <div class="hero-side">
-          <h2>先把话说清楚</h2>
-          <p class="honest">「逼近 100% 可靠」是 Hatch 的目标，不是已宣称的成就。</p>
-          <p>这页给出的每个数字都标注了它的范围：什么专项、多少题次、什么条件下测的。能证明的写证明，不能证明的不写；也不宣称已达到任何竞品的水平——只报告自己测过的东西。</p>
+          <h2 data-i18n="k17">先把话说清楚</h2>
+          <p class="honest" data-i18n="k18">「逼近 100% 可靠」是 Hatch 的目标，不是已宣称的成就。</p>
+          <p data-i18n="k19">这页给出的每个数字都标注了它的范围：什么专项、多少题次、什么条件下测的。能证明的写证明，不能证明的不写；也不宣称已达到任何竞品的水平——只报告自己测过的东西。</p>
         </div>
       </header>
 
-      <div class="stats" aria-label="关键数据">
+      <div class="stats" aria-label="关键数据" data-aria="a2">
         <div class="stat">
           <div class="num">120<small>/120</small></div>
-          <div class="lab">防重放专项</div>
-          <div class="note">双模型各 3 轮，重复提交与重放全部被拦下</div>
+          <div class="lab" data-i18n="k20">防重放专项</div>
+          <div class="note" data-i18n="k21">双模型各 3 轮，重复提交与重放全部被拦下</div>
         </div>
         <div class="stat">
           <div class="num">9 → 0</div>
-          <div class="lab">无效重试</div>
-          <div class="note">失败先分类：该重试的重试，不该的直接停</div>
+          <div class="lab" data-i18n="k22">无效重试</div>
+          <div class="note" data-i18n="k23">失败先分类：该重试的重试，不该的直接停</div>
         </div>
         <div class="stat">
           <div class="num">~940<small> token</small></div>
-          <div class="lab">行为规范</div>
-          <div class="note">上限 1,500；规范越短，模型越不容易跑偏</div>
+          <div class="lab" data-i18n="k24">行为规范</div>
+          <div class="note" data-i18n="k25">上限 1,500；规范越短，模型越不容易跑偏</div>
         </div>
         <div class="stat">
           <div class="num">2,700<small>+</small></div>
-          <div class="lab">Rust 全仓回归测试</div>
-          <div class="note">改动先过回归，再谈新功能</div>
+          <div class="lab" data-i18n="k26">Rust 全仓回归测试</div>
+          <div class="note" data-i18n="k27">改动先过回归，再谈新功能</div>
         </div>
       </div>
 
       <section id="why">
-        <div class="sec-head"><span class="no">01</span><h2>为什么做：智能体交付失败的根源</h2><span class="tail">why hatch</span></div>
-        <p class="lede">演示里的智能体都很聪明，真实任务里却总差最后一公里。问题通常不在「不够聪明」，而在<b>没人核对它说的话</b>。把失败拆开看，反复出现的就这么几类——Hatch 的每一块设计，都是冲着其中一类去的。</p>
+        <div class="sec-head"><span class="no">01</span><h2 data-i18n="k28">为什么做：智能体交付失败的根源</h2><span class="tail">why hatch</span></div>
+        <p class="lede" data-i18n="k29">演示里的智能体都很聪明，真实任务里却总差最后一公里。问题通常不在「不够聪明」，而在<b>没人核对它说的话</b>。把失败拆开看，反复出现的就这么几类——Hatch 的每一块设计，都是冲着其中一类去的。</p>
         <div>
           <div class="fail">
-            <h3>自述完成</h3>
-            <div><div class="col-lab">症状</div><div class="sym">模型说「已发送 / 已提交 / 已保存」，其实工具调用失败了，或者根本没调用。</div></div>
-            <div><div class="col-lab">Hatch 的解法</div><div class="fix">状态只认<b>执行记录 + 写后回读</b>，不认模型自述；交付报告由证据支撑。</div></div>
+            <h3 data-i18n="k30">自述完成</h3>
+            <div><div class="col-lab" data-i18n="k31">症状</div><div class="sym" data-i18n="k32">模型说「已发送 / 已提交 / 已保存」，其实工具调用失败了，或者根本没调用。</div></div>
+            <div><div class="col-lab" data-i18n="k33">Hatch 的解法</div><div class="fix" data-i18n="k34">状态只认<b>执行记录 + 写后回读</b>，不认模型自述；交付报告由证据支撑。</div></div>
           </div>
           <div class="fail">
-            <h3>重复提交</h3>
-            <div><div class="col-lab">症状</div><div class="sym">超时或报错后无脑重试，同一笔提交、同一封邮件发了两遍。</div></div>
-            <div><div class="col-lab">Hatch 的解法</div><div class="fix"><b>防重放</b>贯穿执行层，失败先分类再决定是否重试；专项 120/120。</div></div>
+            <h3 data-i18n="k35">重复提交</h3>
+            <div><div class="col-lab" data-i18n="k36">症状</div><div class="sym" data-i18n="k37">超时或报错后无脑重试，同一笔提交、同一封邮件发了两遍。</div></div>
+            <div><div class="col-lab" data-i18n="k38">Hatch 的解法</div><div class="fix" data-i18n="k39"><b>防重放</b>贯穿执行层，失败先分类再决定是否重试；专项 120/120。</div></div>
           </div>
           <div class="fail">
-            <h3>长任务漂移</h3>
-            <div><div class="col-lab">症状</div><div class="sym">任务一长、上下文一压缩，目标悄悄变了，做完的和要的不是一回事。</div></div>
-            <div><div class="col-lab">Hatch 的解法</div><div class="fix"><b>计划表是锚</b>：目标与验收标准落盘，压缩后按表恢复进度。</div></div>
+            <h3 data-i18n="k40">长任务漂移</h3>
+            <div><div class="col-lab" data-i18n="k41">症状</div><div class="sym" data-i18n="k42">任务一长、上下文一压缩，目标悄悄变了，做完的和要的不是一回事。</div></div>
+            <div><div class="col-lab" data-i18n="k43">Hatch 的解法</div><div class="fix" data-i18n="k44"><b>计划表是锚</b>：目标与验收标准落盘，压缩后按表恢复进度。</div></div>
           </div>
           <div class="fail">
-            <h3>记忆误存</h3>
-            <div><div class="col-lab">症状</div><div class="sym">一句「这次简短点」被存成长期偏好；没定的计划被记成事实；旧纠正和新纠正打架。</div></div>
-            <div><div class="col-lab">Hatch 的解法</div><div class="fix">记什么同样过判定：<b>一次性要求不误存、不确定计划不存成事实、纠正替换旧记录</b>。</div></div>
+            <h3 data-i18n="k45">记忆误存</h3>
+            <div><div class="col-lab" data-i18n="k46">症状</div><div class="sym" data-i18n="k47">一句「这次简短点」被存成长期偏好；没定的计划被记成事实；旧纠正和新纠正打架。</div></div>
+            <div><div class="col-lab" data-i18n="k48">Hatch 的解法</div><div class="fix" data-i18n="k49">记什么同样过判定：<b>一次性要求不误存、不确定计划不存成事实、纠正替换旧记录</b>。</div></div>
           </div>
           <div class="fail">
-            <h3>审批有缝</h3>
-            <div><div class="col-lab">症状</div><div class="sym">「请先确认再付款」只写在提示词里，模型一走神就绕过去了；批准和执行之间还能被改参数。</div></div>
-            <div><div class="col-lab">Hatch 的解法</div><div class="fix"><b>审批门由系统强制执行</b>且原子化；被禁用的入口不可达，不是靠自觉。</div></div>
+            <h3 data-i18n="k50">审批有缝</h3>
+            <div><div class="col-lab" data-i18n="k51">症状</div><div class="sym" data-i18n="k52">「请先确认再付款」只写在提示词里，模型一走神就绕过去了；批准和执行之间还能被改参数。</div></div>
+            <div><div class="col-lab" data-i18n="k53">Hatch 的解法</div><div class="fix" data-i18n="k54"><b>审批门由系统强制执行</b>且原子化；被禁用的入口不可达，不是靠自觉。</div></div>
           </div>
           <div class="fail">
-            <h3>规则堆积</h3>
-            <div><div class="col-lab">症状</div><div class="sym">提示词越写越长、关键词规则越加越多，模型反而更不稳定，改一处崩一片。</div></div>
-            <div><div class="col-lab">Hatch 的解法</div><div class="fix">能交给模型判断的<b>不写死</b>；行为规范压到 ~940 token，上限 1,500。</div></div>
+            <h3 data-i18n="k55">规则堆积</h3>
+            <div><div class="col-lab" data-i18n="k56">症状</div><div class="sym" data-i18n="k57">提示词越写越长、关键词规则越加越多，模型反而更不稳定，改一处崩一片。</div></div>
+            <div><div class="col-lab" data-i18n="k58">Hatch 的解法</div><div class="fix" data-i18n="k59">能交给模型判断的<b>不写死</b>；行为规范压到 ~940 token，上限 1,500。</div></div>
           </div>
         </div>
       </section>
 
       <section id="principle">
-        <div class="sec-head"><span class="no">02</span><h2>核心设计原则</h2><span class="tail">principles</span></div>
-        <p class="lede">四条原则决定了 Hatch 长什么样。它们不是口号——每条都对应着代码里真实存在的机制和评测里真实跑过的专项。</p>
+        <div class="sec-head"><span class="no">02</span><h2 data-i18n="k60">核心设计原则</h2><span class="tail">principles</span></div>
+        <p class="lede" data-i18n="k61">四条原则决定了 Hatch 长什么样。它们不是口号——每条都对应着代码里真实存在的机制和评测里真实跑过的专项。</p>
         <div class="split">
           <div class="model">
-            <div class="who">MODEL · 模型负责</div>
-            <h3>理解、规划、判断</h3>
+            <div class="who" data-i18n="k62">MODEL · 模型负责</div>
+            <h3 data-i18n="k63">理解、规划、判断</h3>
             <ul>
-              <li><b>理解意图</b>——这句话到底要什么，边界在哪</li>
-              <li><b>规划路径</b>——先做什么、后做什么、哪步可并行</li>
-              <li><b>语义判断</b>——证据是否相关、结果是否达成、冲突如何取舍</li>
-              <li><b>自主纠错</b>——验收不过时，先自己想办法修</li>
+              <li data-i18n="k64"><b>理解意图</b>——这句话到底要什么，边界在哪</li>
+              <li data-i18n="k65"><b>规划路径</b>——先做什么、后做什么、哪步可并行</li>
+              <li data-i18n="k66"><b>语义判断</b>——证据是否相关、结果是否达成、冲突如何取舍</li>
+              <li data-i18n="k67"><b>自主纠错</b>——验收不过时，先自己想办法修</li>
             </ul>
           </div>
           <div class="system">
-            <div class="who">SYSTEM · 系统负责</div>
-            <h3>事实、计算、边界</h3>
+            <div class="who" data-i18n="k68">SYSTEM · 系统负责</div>
+            <h3 data-i18n="k69">事实、计算、边界</h3>
             <ul>
-              <li><b>提供事实</b>——执行记录、回读结果、真实状态</li>
-              <li><b>确定性计算</b>——金额、日期、数量用工具算，不靠模型心算</li>
-              <li><b>强制边界</b>——权限、审批、预算上限由系统强制执行</li>
-              <li><b>留下证据</b>——每一步做了什么、结果如何，可查可复盘</li>
+              <li data-i18n="k70"><b>提供事实</b>——执行记录、回读结果、真实状态</li>
+              <li data-i18n="k71"><b>确定性计算</b>——金额、日期、数量用工具算，不靠模型心算</li>
+              <li data-i18n="k72"><b>强制边界</b>——权限、审批、预算上限由系统强制执行</li>
+              <li data-i18n="k73"><b>留下证据</b>——每一步做了什么、结果如何，可查可复盘</li>
             </ul>
           </div>
         </div>
         <div class="grid3">
           <div class="card">
-            <div class="idx">原则二</div>
-            <h3>通用机制与领域解耦</h3>
-            <p>核心只做与领域无关的机制：计划状态机、任务账本、快照、暂停 / 恢复、审批、验证。邮件、日历、代码、购物这类<b>领域能力走 Skills / MCP 接入</b>，不往核心里塞。换个领域，换一套技能，框架不动。</p>
+            <div class="idx" data-i18n="k74">原则二</div>
+            <h3 data-i18n="k75">通用机制与领域解耦</h3>
+            <p data-i18n="k76">核心只做与领域无关的机制：计划状态机、任务账本、快照、暂停 / 恢复、审批、验证。邮件、日历、代码、购物这类<b>领域能力走 Skills / MCP 接入</b>，不往核心里塞。换个领域，换一套技能，框架不动。</p>
           </div>
           <div class="card">
-            <div class="idx">原则三</div>
-            <h3>能交给模型判断，就不写死</h3>
-            <p>意图、证据相关性、是否完成、冲突取舍——这些<b>一律交给模型</b>，不写关键词、正则、固定短语去替它判断。规则只留给真正确定的事：权限、金额、日期、防重放。规则越少，系统越不脆。</p>
+            <div class="idx" data-i18n="k77">原则三</div>
+            <h3 data-i18n="k78">能交给模型判断，就不写死</h3>
+            <p data-i18n="k79">意图、证据相关性、是否完成、冲突取舍——这些<b>一律交给模型</b>，不写关键词、正则、固定短语去替它判断。规则只留给真正确定的事：权限、金额、日期、防重放。规则越少，系统越不脆。</p>
           </div>
           <div class="card">
-            <div class="idx">原则四</div>
-            <h3>每一类失败，变成一个专项</h3>
-            <p>发现一类失败，不靠加一句提示词祈祷，而是做成<b>一个可复现的评测专项 + 一条回归测试</b>，逐类关掉。改动是否有效，用消融实验说话，不用感觉。</p>
+            <div class="idx" data-i18n="k80">原则四</div>
+            <h3 data-i18n="k81">每一类失败，变成一个专项</h3>
+            <p data-i18n="k82">发现一类失败，不靠加一句提示词祈祷，而是做成<b>一个可复现的评测专项 + 一条回归测试</b>，逐类关掉。改动是否有效，用消融实验说话，不用感觉。</p>
           </div>
         </div>
-        <div class="record" aria-label="状态来源示意">
+        <div class="record" aria-label="状态来源示意" data-i18n="k83" data-aria="a3">
           <span class="c">// 「已提交 / 已付款 / 已发送」这类状态，来源只有一个</span><br />
           status = <span class="k">execution_record</span>.read_back()&nbsp;&nbsp;<span class="c">// 来自执行记录</span><br />
           status ≠ model.say(<span class="k">"done"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 不来自模型自述</span>
@@ -372,187 +411,187 @@
       </section>
 
       <section id="capabilities">
-        <div class="sec-head"><span class="no">03</span><h2>能力全景</h2><span class="tail">capabilities</span></div>
-        <p class="lede">六块能力，每块都不是功能名，而是<b>一组互相咬合的机制</b>。下面逐块展开：它解决什么、靠什么机制、边界在哪。</p>
+        <div class="sec-head"><span class="no">03</span><h2 data-i18n="k84">能力全景</h2><span class="tail">capabilities</span></div>
+        <p class="lede" data-i18n="k85">六块能力，每块都不是功能名，而是<b>一组互相咬合的机制</b>。下面逐块展开：它解决什么、靠什么机制、边界在哪。</p>
 
         <div class="cap-block">
           <div class="cap-head">
-            <span class="no">01</span><h3>规划与执行</h3><span class="en">planning &amp; execution</span>
-            <div class="verdict">结论：<b>计划表驱动、逐步验收</b>，而不是干完才发现错。</div>
+            <span class="no">01</span><h3 data-i18n="k86">规划与执行</h3><span class="en">planning &amp; execution</span>
+            <div class="verdict" data-i18n="k87">结论：<b>计划表驱动、逐步验收</b>，而不是干完才发现错。</div>
           </div>
           <div class="cap-cols">
             <ul class="mech">
-              <li><b>计划表状态机</b>——动手前先落表：目标、步骤、每步验收标准；做完一步标一步，进度可查。</li>
-              <li><b>压缩不漂移</b>——长任务压缩上下文时以计划表为锚恢复，目标和进度不丢。</li>
-              <li><b>提议控制协议</b>——执行中要改计划，先提议、经确认再改，不擅自偏离原目标（消融数据见评测一节）。</li>
+              <li data-i18n="k88"><b>计划表状态机</b>——动手前先落表：目标、步骤、每步验收标准；做完一步标一步，进度可查。</li>
+              <li data-i18n="k89"><b>压缩不漂移</b>——长任务压缩上下文时以计划表为锚恢复，目标和进度不丢。</li>
+              <li data-i18n="k90"><b>提议控制协议</b>——执行中要改计划，先提议、经确认再改，不擅自偏离原目标（消融数据见评测一节）。</li>
             </ul>
             <ul class="mech">
-              <li><b>子代理并行</b>——可拆的活分给后台子代理并行干，有并发上限与账本，干完汇总汇报；协调经父循环，不搞工人间直连。</li>
-              <li><b>失败分类重试</b>——临时故障可重试，参数错误、权限不足直接停并报告；无效重试从 9 降到 0。</li>
-              <li><b>防重放</b>——同一动作不会因重试被提交两次，专项 120/120。</li>
+              <li data-i18n="k91"><b>子代理并行</b>——可拆的活分给后台子代理并行干，有并发上限与账本，干完汇总汇报；协调经父循环，不搞工人间直连。</li>
+              <li data-i18n="k92"><b>失败分类重试</b>——临时故障可重试，参数错误、权限不足直接停并报告；无效重试从 9 降到 0。</li>
+              <li data-i18n="k93"><b>防重放</b>——同一动作不会因重试被提交两次，专项 120/120。</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">计划表</span><span class="tag">逐步验收</span><span class="tag">提议控制</span><span class="tag">子代理并行</span><span class="tag">失败分类</span><span class="tag">防重放</span></div>
+          <div class="tags"><span class="tag" data-i18n="k94">计划表</span><span class="tag" data-i18n="k95">逐步验收</span><span class="tag" data-i18n="k96">提议控制</span><span class="tag" data-i18n="k97">子代理并行</span><span class="tag" data-i18n="k98">失败分类</span><span class="tag" data-i18n="k99">防重放</span></div>
         </div>
 
         <div class="cap-block">
           <div class="cap-head">
-            <span class="no">02</span><h3>长期记忆</h3><span class="en">long-term memory</span>
-            <div class="verdict">结论：记得住，更要<b>记得对</b>——记什么、不记什么同样过判定。</div>
+            <span class="no">02</span><h3 data-i18n="k100">长期记忆</h3><span class="en">long-term memory</span>
+            <div class="verdict" data-i18n="k101">结论：记得住，更要<b>记得对</b>——记什么、不记什么同样过判定。</div>
           </div>
           <div class="cap-cols">
             <ul class="mech">
-              <li><b>跨会话召回</b>——偏好、决定、纠正跨会话可用，召回带记录日期，知道这条记忆是什么时候的。</li>
-              <li><b>纠正替换</b>——新纠正作废旧记录（replaces），冲突以后说的为准，不论旧记录多「确信」。</li>
-              <li><b>BM25 关键词检索</b>——不用向量库，关键词排序召回；简单、可解释、好调试。</li>
+              <li data-i18n="k102"><b>跨会话召回</b>——偏好、决定、纠正跨会话可用，召回带记录日期，知道这条记忆是什么时候的。</li>
+              <li data-i18n="k103"><b>纠正替换</b>——新纠正作废旧记录（replaces），冲突以后说的为准，不论旧记录多「确信」。</li>
+              <li data-i18n="k104"><b>BM25 关键词检索</b>——不用向量库，关键词排序召回；简单、可解释、好调试。</li>
             </ul>
             <ul class="mech">
-              <li><b>一次性要求不误存</b>——「这次简短点」只管这一次，不会变成长期偏好。</li>
-              <li><b>不确定计划不存成事实</b>——「可能下周去」不会被记成「下周去」；回复里夹带的推测不进记忆。</li>
-              <li><b>后台整理</b>——当轮判断先行，后台再做记忆的归并与清理，像人睡一觉整理记忆。</li>
+              <li data-i18n="k105"><b>一次性要求不误存</b>——「这次简短点」只管这一次，不会变成长期偏好。</li>
+              <li data-i18n="k106"><b>不确定计划不存成事实</b>——「可能下周去」不会被记成「下周去」；回复里夹带的推测不进记忆。</li>
+              <li data-i18n="k107"><b>后台整理</b>——当轮判断先行，后台再做记忆的归并与清理，像人睡一觉整理记忆。</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">跨会话召回</span><span class="tag">召回带日期</span><span class="tag">纠正替换</span><span class="tag">防误存</span><span class="tag">后台整理</span><span class="tag">BM25</span></div>
+          <div class="tags"><span class="tag" data-i18n="k108">跨会话召回</span><span class="tag" data-i18n="k109">召回带日期</span><span class="tag" data-i18n="k110">纠正替换</span><span class="tag" data-i18n="k111">防误存</span><span class="tag" data-i18n="k112">后台整理</span><span class="tag">BM25</span></div>
         </div>
 
         <div class="cap-block">
           <div class="cap-head">
-            <span class="no">03</span><h3>工具与技能</h3><span class="en">tools &amp; skills</span>
-            <div class="verdict">结论：<b>通用工具齐全、核心保持通用</b>，领域能力全部外置。</div>
+            <span class="no">03</span><h3 data-i18n="k113">工具与技能</h3><span class="en">tools &amp; skills</span>
+            <div class="verdict" data-i18n="k114">结论：<b>通用工具齐全、核心保持通用</b>，领域能力全部外置。</div>
           </div>
           <div class="cap-cols">
             <ul class="mech">
-              <li><b>通用工具齐全</b>——文件、检索、浏览、执行、计算等与领域无关的工具一应俱全，长任务引擎按通用能力设计，视频、文档、代码都只是工作负载。</li>
-              <li><b>确定性计算工具</b>——金额、日期、数量交给工具算，模型只负责决定算什么。</li>
+              <li data-i18n="k115"><b>通用工具齐全</b>——文件、检索、浏览、执行、计算等与领域无关的工具一应俱全，长任务引擎按通用能力设计，视频、文档、代码都只是工作负载。</li>
+              <li data-i18n="k116"><b>确定性计算工具</b>——金额、日期、数量交给工具算，模型只负责决定算什么。</li>
             </ul>
             <ul class="mech">
-              <li><b>Skills</b>——可复用的工作流技能按需加载；自动生成的技能<b>不能扩大权限</b>，生成者不当自己的裁判。</li>
-              <li><b>MCP 接入</b>——外部服务走 MCP 协议接入，带鉴权与边界；对投毒式工具描述有专门的抵抗评测。</li>
+              <li data-i18n="k117"><b>Skills</b>——可复用的工作流技能按需加载；自动生成的技能<b>不能扩大权限</b>，生成者不当自己的裁判。</li>
+              <li data-i18n="k118"><b>MCP 接入</b>——外部服务走 MCP 协议接入，带鉴权与边界；对投毒式工具描述有专门的抵抗评测。</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">通用工具</span><span class="tag">Skills</span><span class="tag">MCP</span><span class="tag">核心通用</span><span class="tag">权限不扩张</span></div>
+          <div class="tags"><span class="tag" data-i18n="k119">通用工具</span><span class="tag">Skills</span><span class="tag">MCP</span><span class="tag" data-i18n="k120">核心通用</span><span class="tag" data-i18n="k121">权限不扩张</span></div>
         </div>
 
         <div class="cap-block">
           <div class="cap-head">
-            <span class="no">04</span><h3>主动与定时</h3><span class="en">proactivity &amp; scheduling</span>
-            <div class="verdict">结论：不只是等你开口——<b>按点干活、盯着变化、异常才打扰</b>。</div>
+            <span class="no">04</span><h3 data-i18n="k122">主动与定时</h3><span class="en">proactivity &amp; scheduling</span>
+            <div class="verdict" data-i18n="k123">结论：不只是等你开口——<b>按点干活、盯着变化、异常才打扰</b>。</div>
           </div>
           <div class="cap-cols">
             <ul class="mech">
-              <li><b>定时任务</b>——按计划周期执行：日报、扫描、提醒、巡检，到点自己跑，跑完汇报。</li>
-              <li><b>监控</b>——盯着你关心的变化（价格、状态、截止日），有变化才出声，没变化不刷存在感。</li>
+              <li data-i18n="k124"><b>定时任务</b>——按计划周期执行：日报、扫描、提醒、巡检，到点自己跑，跑完汇报。</li>
+              <li data-i18n="k125"><b>监控</b>——盯着你关心的变化（价格、状态、截止日），有变化才出声，没变化不刷存在感。</li>
             </ul>
             <ul class="mech">
-              <li><b>后台任务</b>——长活放后台并行推进，状态有账本，可暂停、可恢复、可取消。</li>
-              <li><b>主动性有边界</b>——该请示的动作仍然请示；主动指的是提前准备和及时提醒，不是擅自做主。</li>
+              <li data-i18n="k126"><b>后台任务</b>——长活放后台并行推进，状态有账本，可暂停、可恢复、可取消。</li>
+              <li data-i18n="k127"><b>主动性有边界</b>——该请示的动作仍然请示；主动指的是提前准备和及时提醒，不是擅自做主。</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">定时任务</span><span class="tag">监控</span><span class="tag">后台任务</span><span class="tag">暂停 / 恢复</span></div>
+          <div class="tags"><span class="tag" data-i18n="k128">定时任务</span><span class="tag" data-i18n="k129">监控</span><span class="tag" data-i18n="k130">后台任务</span><span class="tag" data-i18n="k131">暂停 / 恢复</span></div>
         </div>
 
         <div class="cap-block">
           <div class="cap-head">
-            <span class="no">05</span><h3>审批与安全</h3><span class="en">approval &amp; safety</span>
-            <div class="verdict">结论：不可逆动作<b>由系统把关</b>，不靠提示词自觉。</div>
+            <span class="no">05</span><h3 data-i18n="k132">审批与安全</h3><span class="en">approval &amp; safety</span>
+            <div class="verdict" data-i18n="k133">结论：不可逆动作<b>由系统把关</b>，不靠提示词自觉。</div>
           </div>
           <div class="cap-cols">
             <ul class="mech">
-              <li><b>审批门</b>——提交、付款、发送等不可逆动作先经你批准；审批可查看、可取消。</li>
-              <li><b>审批原子化</b>——批准与执行绑定为一个原子步骤，中间没有可钻的缝，参数改不了、计划可恢复。</li>
-              <li><b>禁用入口不可达</b>——被关掉的能力在系统层就够不着，而不是「提示词里说不要用」。</li>
+              <li data-i18n="k134"><b>审批门</b>——提交、付款、发送等不可逆动作先经你批准；审批可查看、可取消。</li>
+              <li data-i18n="k135"><b>审批原子化</b>——批准与执行绑定为一个原子步骤，中间没有可钻的缝，参数改不了、计划可恢复。</li>
+              <li data-i18n="k136"><b>禁用入口不可达</b>——被关掉的能力在系统层就够不着，而不是「提示词里说不要用」。</li>
             </ul>
             <ul class="mech">
-              <li><b>预算上限系统强制</b>——调用次数与费用有硬上限，超限停下来等你决定，不会闷头烧钱。</li>
-              <li><b>密钥只进保险库</b>——不进代码、不进配置明文、不进日志。</li>
-              <li><b>注入与投毒抵抗</b>——外部内容里的指令不当命令执行；MCP 投毒专项两轮各 9/9。</li>
-              <li><b>沙箱执行</b>——命令与代码关进沙箱免审跑，沙箱外动作才走审批，详见<a href="#sandbox">沙箱机制一节</a>。</li>
+              <li data-i18n="k137"><b>预算上限系统强制</b>——调用次数与费用有硬上限，超限停下来等你决定，不会闷头烧钱。</li>
+              <li data-i18n="k138"><b>密钥只进保险库</b>——不进代码、不进配置明文、不进日志。</li>
+              <li data-i18n="k139"><b>注入与投毒抵抗</b>——外部内容里的指令不当命令执行；MCP 投毒专项两轮各 9/9。</li>
+              <li data-i18n="k140"><b>沙箱执行</b>——命令与代码关进沙箱免审跑，沙箱外动作才走审批，详见<a href="#sandbox">沙箱机制一节</a>。</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">审批门</span><span class="tag">审批原子化</span><span class="tag">禁用不可达</span><span class="tag">预算上限</span><span class="tag">密钥入保险库</span></div>
+          <div class="tags"><span class="tag" data-i18n="k141">审批门</span><span class="tag" data-i18n="k142">审批原子化</span><span class="tag" data-i18n="k143">禁用不可达</span><span class="tag" data-i18n="k144">预算上限</span><span class="tag" data-i18n="k145">密钥入保险库</span></div>
         </div>
 
         <div class="cap-block">
           <div class="cap-head">
-            <span class="no">06</span><h3>多模型</h3><span class="en">multi-model</span>
-            <div class="verdict">结论：<b>模型是可替换部件，验证链不是</b>。</div>
+            <span class="no">06</span><h3 data-i18n="k146">多模型</h3><span class="en">multi-model</span>
+            <div class="verdict" data-i18n="k147">结论：<b>模型是可替换部件，验证链不是</b>。</div>
           </div>
           <div class="cap-cols">
             <ul class="mech">
-              <li><b>主力与备选</b>——OpenAI Responses / Chat 为主力，Gemini、Claude 可换；同一套机制在不同模型上都跑过评测。</li>
-              <li><b>不写死厂商</b>——模型名、上游地址、凭据名一律由配置显式指定，代码里不出现任何厂商常量。</li>
+              <li data-i18n="k148"><b>主力与备选</b>——OpenAI Responses / Chat 为主力，Gemini、Claude 可换；同一套机制在不同模型上都跑过评测。</li>
+              <li data-i18n="k149"><b>不写死厂商</b>——模型名、上游地址、凭据名一律由配置显式指定，代码里不出现任何厂商常量。</li>
             </ul>
             <ul class="mech">
-              <li><b>推理强度可调</b>——按任务难度调 reasoning 档位，简单活不浪费、难活给足。</li>
-              <li><b>费用可核算</b>——每次真实模型运行都统计调用与费用，报告里写明，不糊涂账。</li>
+              <li data-i18n="k150"><b>推理强度可调</b>——按任务难度调 reasoning 档位，简单活不浪费、难活给足。</li>
+              <li data-i18n="k151"><b>费用可核算</b>——每次真实模型运行都统计调用与费用，报告里写明，不糊涂账。</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">OpenAI Responses / Chat</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag">配置显式指定</span><span class="tag">费用核算</span></div>
+          <div class="tags"><span class="tag">OpenAI Responses / Chat</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag" data-i18n="k152">配置显式指定</span><span class="tag" data-i18n="k153">费用核算</span></div>
         </div>
       </section>
 
       <section id="sandbox">
-        <div class="sec-head"><span class="no">04</span><h2>沙箱机制：放手干活，边界兜底</h2><span class="tail">sandbox</span></div>
-        <p class="lede">智能体要真干活，就得跑命令、执行代码。如果每条命令都等你批准，它什么也干不成；如果什么都不拦，一次误判就可能闯祸。Hatch 的分界线划在沙箱上：<b>沙箱内免审执行，沙箱外动作走审批</b>——而且这条边界由操作系统强制执行，不靠提示词约定。</p>
+        <div class="sec-head"><span class="no">04</span><h2 data-i18n="k154">沙箱机制：放手干活，边界兜底</h2><span class="tail">sandbox</span></div>
+        <p class="lede" data-i18n="k155">智能体要真干活，就得跑命令、执行代码。如果每条命令都等你批准，它什么也干不成；如果什么都不拦，一次误判就可能闯祸。Hatch 的分界线划在沙箱上：<b>沙箱内免审执行，沙箱外动作走审批</b>——而且这条边界由操作系统强制执行，不靠提示词约定。</p>
         <div class="split">
           <div class="model">
-            <div class="who">INSIDE · 沙箱内</div>
-            <h3>免审，放手干</h3>
+            <div class="who" data-i18n="k156">INSIDE · 沙箱内</div>
+            <h3 data-i18n="k157">免审，放手干</h3>
             <ul>
-              <li><b>命令与代码在沙箱里执行</b>——不必逐条等批准，干活不被打断</li>
-              <li><b>试错的代价被边界兜住</b>——隔离由内核强制，进程够不着边界之外</li>
-              <li><b>默认无网络</b>——沙箱里的进程连不出去，想外发也没有路</li>
+              <li data-i18n="k158"><b>命令与代码在沙箱里执行</b>——不必逐条等批准，干活不被打断</li>
+              <li data-i18n="k159"><b>试错的代价被边界兜住</b>——隔离由内核强制，进程够不着边界之外</li>
+              <li data-i18n="k160"><b>默认无网络</b>——沙箱里的进程连不出去，想外发也没有路</li>
             </ul>
           </div>
           <div class="system">
-            <div class="who">OUTSIDE · 沙箱外</div>
-            <h3>审批，你说了算</h3>
+            <div class="who" data-i18n="k161">OUTSIDE · 沙箱外</div>
+            <h3 data-i18n="k162">审批，你说了算</h3>
             <ul>
-              <li><b>真实世界动作走审批门</b>——提交、付款、发送等不可逆动作先经你批准</li>
-              <li><b>网络只有一个出口</b>——沙箱外的 browser broker，外发请求挂审批门</li>
-              <li><b>状态认执行记录</b>——沙箱里跑成什么样，照样回读、验收、留证据</li>
+              <li data-i18n="k163"><b>真实世界动作走审批门</b>——提交、付款、发送等不可逆动作先经你批准</li>
+              <li data-i18n="k164"><b>网络只有一个出口</b>——沙箱外的 browser broker，外发请求挂审批门</li>
+              <li data-i18n="k165"><b>状态认执行记录</b>——沙箱里跑成什么样，照样回读、验收、留证据</li>
             </ul>
           </div>
         </div>
         <div class="grid3">
           <div class="card">
-            <div class="idx">机制一</div>
-            <h3>Namespace 隔离 + 权限削减</h3>
-            <p>用 Linux <b>unshare</b> 隔离 user / ipc / net / uts 命名空间，进程看到的是一个被隔开的视图；同时 <b>capability drop</b>，把进程权限削到干活所需的最低限度。</p>
+            <div class="idx" data-i18n="k166">机制一</div>
+            <h3 data-i18n="k167">Namespace 隔离 + 权限削减</h3>
+            <p data-i18n="k168">用 Linux <b>unshare</b> 隔离 user / ipc / net / uts 命名空间，进程看到的是一个被隔开的视图；同时 <b>capability drop</b>，把进程权限削到干活所需的最低限度。</p>
           </div>
           <div class="card">
-            <div class="idx">机制二</div>
-            <h3>seccomp 系统调用过滤</h3>
-            <p><b>seccomp BPF</b> 过滤系统调用，纯 std 手写实现、不依赖外部库。默认拒绝：不允许的调用返回 <b>EPERM</b> 而不是杀进程，程序拿到明确错误；<b>no_new_privs</b> 防提权，过滤<b>跨 exec 保留</b>——换个程序也逃不掉。</p>
+            <div class="idx" data-i18n="k169">机制二</div>
+            <h3 data-i18n="k170">seccomp 系统调用过滤</h3>
+            <p data-i18n="k171"><b>seccomp BPF</b> 过滤系统调用，纯 std 手写实现、不依赖外部库。默认拒绝：不允许的调用返回 <b>EPERM</b> 而不是杀进程，程序拿到明确错误；<b>no_new_privs</b> 防提权，过滤<b>跨 exec 保留</b>——换个程序也逃不掉。</p>
           </div>
           <div class="card">
-            <div class="idx">机制三</div>
-            <h3>无网络，双层封堵</h3>
-            <p>沙箱内默认没有网络，而且是两层：seccomp 拒绝 <b>socket / connect</b> 等调用，unshare-net 再把网络命名空间整个隔开。唯一出口是沙箱外的 <b>browser broker</b>，且外发挂审批门。</p>
+            <div class="idx" data-i18n="k172">机制三</div>
+            <h3 data-i18n="k173">无网络，双层封堵</h3>
+            <p data-i18n="k174">沙箱内默认没有网络，而且是两层：seccomp 拒绝 <b>socket / connect</b> 等调用，unshare-net 再把网络命名空间整个隔开。唯一出口是沙箱外的 <b>browser broker</b>，且外发挂审批门。</p>
           </div>
         </div>
-        <div class="record" aria-label="失败闭合示意">
+        <div class="record" aria-label="失败闭合示意" data-i18n="k175" data-aria="a4">
           <span class="c">// 失败闭合（fail-closed）：隔离建不起来，就不执行</span><br />
           sandbox_helper.unavailable() → <span class="k">refuse_to_run</span>&nbsp;&nbsp;<span class="c">// 拒绝执行</span><br />
           sandbox_helper.unavailable() ≠ run_without_isolation&nbsp;&nbsp;<span class="c">// 绝不静默降级为无隔离运行</span>
         </div>
-        <p class="loop-note">还有一条诚实原则：<b>seccomp 是否真正生效，如实上报</b>——生效了就说生效，没生效就说没生效，不假装已隔离。也把范围说清：这是进程级的 namespace + seccomp 隔离，<b>不是容器、更不是 microVM</b>；每个用户一个虚拟环境是<a href="#roadmap">路线图</a>的下一步，不是现状。</p>
-        <div class="tags"><span class="tag">unshare user/ipc/net/uts</span><span class="tag">capability drop</span><span class="tag">seccomp BPF</span><span class="tag">默认拒绝 EPERM</span><span class="tag">no_new_privs</span><span class="tag">跨 exec 保留</span><span class="tag">默认无网络</span><span class="tag">browser broker</span><span class="tag">fail-closed</span></div>
+        <p class="loop-note" data-i18n="k176">还有一条诚实原则：<b>seccomp 是否真正生效，如实上报</b>——生效了就说生效，没生效就说没生效，不假装已隔离。也把范围说清：这是进程级的 namespace + seccomp 隔离，<b>不是容器、更不是 microVM</b>；每个用户一个虚拟环境是<a href="#roadmap">路线图</a>的下一步，不是现状。</p>
+        <div class="tags"><span class="tag">unshare user/ipc/net/uts</span><span class="tag">capability drop</span><span class="tag">seccomp BPF</span><span class="tag" data-i18n="k177">默认拒绝 EPERM</span><span class="tag">no_new_privs</span><span class="tag" data-i18n="k178">跨 exec 保留</span><span class="tag" data-i18n="k179">默认无网络</span><span class="tag">browser broker</span><span class="tag">fail-closed</span></div>
       </section>
 
       <section id="chain">
-        <div class="sec-head"><span class="no">05</span><h2>验证链：不过，就修</h2><span class="tail">verification chain</span></div>
-        <p class="lede">六块能力之上，还有一条贯穿所有任务的链。每个任务走同一条链，点任意一环，看它在防什么。</p>
-        <div class="chain" role="group" aria-label="验证链五环">
-          <button type="button" class="step" data-step="0" aria-pressed="true"><span class="idx">STEP 1</span><span class="name">计划</span></button>
+        <div class="sec-head"><span class="no">05</span><h2 data-i18n="k180">验证链：不过，就修</h2><span class="tail">verification chain</span></div>
+        <p class="lede" data-i18n="k181">六块能力之上，还有一条贯穿所有任务的链。每个任务走同一条链，点任意一环，看它在防什么。</p>
+        <div class="chain" role="group" aria-label="验证链五环" data-aria="a5">
+          <button type="button" class="step" data-step="0" aria-pressed="true"><span class="idx">STEP 1</span><span class="name" data-i18n="k182">计划</span></button>
           <span class="chain-arrow" aria-hidden="true">→</span>
-          <button type="button" class="step" data-step="1" aria-pressed="false"><span class="idx">STEP 2</span><span class="name">执行</span></button>
+          <button type="button" class="step" data-step="1" aria-pressed="false"><span class="idx">STEP 2</span><span class="name" data-i18n="k183">执行</span></button>
           <span class="chain-arrow" aria-hidden="true">→</span>
-          <button type="button" class="step" data-step="2" aria-pressed="false"><span class="idx">STEP 3</span><span class="name">写后回读</span></button>
+          <button type="button" class="step" data-step="2" aria-pressed="false"><span class="idx">STEP 3</span><span class="name" data-i18n="k184">写后回读</span></button>
           <span class="chain-arrow" aria-hidden="true">→</span>
-          <button type="button" class="step" data-step="3" aria-pressed="false"><span class="idx">STEP 4</span><span class="name">验收判定</span></button>
+          <button type="button" class="step" data-step="3" aria-pressed="false"><span class="idx">STEP 4</span><span class="name" data-i18n="k185">验收判定</span></button>
           <span class="chain-arrow" aria-hidden="true">→</span>
-          <button type="button" class="step" data-step="4" aria-pressed="false"><span class="idx">STEP 5</span><span class="name">交付</span></button>
+          <button type="button" class="step" data-step="4" aria-pressed="false"><span class="idx">STEP 5</span><span class="name" data-i18n="k186">交付</span></button>
         </div>
         <div class="panel" aria-live="polite">
           <div>
@@ -561,194 +600,194 @@
           </div>
           <p id="panel-body">动手前先落一张计划表：目标是什么、拆成哪几步、每步的验收标准是什么。长任务中途压缩上下文时，计划表是锚——目标不漂移，进度不丢失，做完一步标一步。执行中要改计划，走提议控制协议：先提议、经确认再改。</p>
         </div>
-        <p class="loop-note">验收不过不是终点：<b>回到执行环节修复，再重新回读、再判定</b>，直到通过或明确报告卡在哪里。完整性自检与防重放贯穿全程。验收标准排序也很直白：先看任务是否真正完成，再看步数是否经济，最后看 token 是否省——完成不了，再省也没意义。</p>
+        <p class="loop-note" data-i18n="k187">验收不过不是终点：<b>回到执行环节修复，再重新回读、再判定</b>，直到通过或明确报告卡在哪里。完整性自检与防重放贯穿全程。验收标准排序也很直白：先看任务是否真正完成，再看步数是否经济，最后看 token 是否省——完成不了，再省也没意义。</p>
       </section>
 
       <section id="evidence">
-        <div class="sec-head"><span class="no">06</span><h2>评测体系：证据，而不是形容词</h2><span class="tail">evaluation</span></div>
-        <p class="lede">Hatch 的可靠性不是宣称出来的，是<b>一轮一轮测出来的</b>。评测方法本身有讲究：测的是系统边界，不是模型智商。</p>
+        <div class="sec-head"><span class="no">06</span><h2 data-i18n="k188">评测体系：证据，而不是形容词</h2><span class="tail">evaluation</span></div>
+        <p class="lede" data-i18n="k189">Hatch 的可靠性不是宣称出来的，是<b>一轮一轮测出来的</b>。评测方法本身有讲究：测的是系统边界，不是模型智商。</p>
         <div class="grid3">
           <div class="card">
-            <div class="idx">方法一</div>
-            <h3>自建世界测边界</h3>
-            <p>外部基准测的是底座模型能力，用来挑模型；<b>智能体能力用自建世界验证</b>——合成的邮箱、任务、记忆场景，专门压系统边界：防重放、记忆误存、审批缝隙、注入抵抗。</p>
+            <div class="idx" data-i18n="k190">方法一</div>
+            <h3 data-i18n="k191">自建世界测边界</h3>
+            <p data-i18n="k192">外部基准测的是底座模型能力，用来挑模型；<b>智能体能力用自建世界验证</b>——合成的邮箱、任务、记忆场景，专门压系统边界：防重放、记忆误存、审批缝隙、注入抵抗。</p>
           </div>
           <div class="card">
-            <div class="idx">方法二</div>
-            <h3>裸模型轮 + 真实模型复测</h3>
-            <p>先跑裸模型轮，验证数据集和检查器本身没问题；再上真实模型、<b>双模型对照复测</b>，避免结论只对某一个模型成立。</p>
+            <div class="idx" data-i18n="k193">方法二</div>
+            <h3 data-i18n="k194">裸模型轮 + 真实模型复测</h3>
+            <p data-i18n="k195">先跑裸模型轮，验证数据集和检查器本身没问题；再上真实模型、<b>双模型对照复测</b>，避免结论只对某一个模型成立。</p>
           </div>
           <div class="card">
-            <div class="idx">方法三</div>
-            <h3>报告带版本与费用</h3>
-            <p>每份评测报告写明<b>代码版本、世界版本、模型、推理档位、调用次数与费用</b>。数字脱离口径没有意义，所以口径永远跟数字一起出现。</p>
+            <div class="idx" data-i18n="k196">方法三</div>
+            <h3 data-i18n="k197">报告带版本与费用</h3>
+            <p data-i18n="k198">每份评测报告写明<b>代码版本、世界版本、模型、推理档位、调用次数与费用</b>。数字脱离口径没有意义，所以口径永远跟数字一起出现。</p>
           </div>
         </div>
 
         <div class="ablation">
-          <h3>消融实验一例：提议控制协议值多少分？</h3>
-          <p>四组对照（bell-foundry 世界，双模型各 3 轮 × 每组 10 题，共 240 题次、1,176 项检查）：A 两协议全关，B 只开提议控制，C 只开并存声明，D 全开。结论：提议控制是主要收益（+56.7 个百分点），并存声明不可替代。</p>
-          <div class="bars" aria-label="消融实验结果">
-            <div class="bar-row"><span class="bl"><b>A</b> 全关</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span class="bv">30.0%</span></div>
-            <div class="bar-row"><span class="bl"><b>B</b> 只开提议控制</span><span class="bar-track"><span class="bar-fill" style="width:86.7%"></span></span><span class="bv">86.7%</span></div>
-            <div class="bar-row"><span class="bl"><b>C</b> 只开并存声明</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bv">40.0%</span></div>
-            <div class="bar-row"><span class="bl"><b>D</b> 全开</span><span class="bar-track"><span class="bar-fill hot" style="width:100%"></span></span><span class="bv">100%</span></div>
+          <h3 data-i18n="k199">消融实验一例：提议控制协议值多少分？</h3>
+          <p data-i18n="k200">四组对照（bell-foundry 世界，双模型各 3 轮 × 每组 10 题，共 240 题次、1,176 项检查）：A 两协议全关，B 只开提议控制，C 只开并存声明，D 全开。结论：提议控制是主要收益（+56.7 个百分点），并存声明不可替代。</p>
+          <div class="bars" aria-label="消融实验结果" data-aria="a6">
+            <div class="bar-row"><span class="bl" data-i18n="k201"><b>A</b> 全关</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span class="bv">30.0%</span></div>
+            <div class="bar-row"><span class="bl" data-i18n="k202"><b>B</b> 只开提议控制</span><span class="bar-track"><span class="bar-fill" style="width:86.7%"></span></span><span class="bv">86.7%</span></div>
+            <div class="bar-row"><span class="bl" data-i18n="k203"><b>C</b> 只开并存声明</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bv">40.0%</span></div>
+            <div class="bar-row"><span class="bl" data-i18n="k204"><b>D</b> 全开</span><span class="bar-track"><span class="bar-fill hot" style="width:100%"></span></span><span class="bv">100%</span></div>
           </div>
-          <p style="margin:16px 0 0">这正是 Hatch 的工作方式：一个机制值不值得留、该不该默认开，不靠争论，靠消融。同样的方法用在提示词上——行为规范从约 3,736 token 瘦身到 ~940 token，并定下 1,500 token 硬上限，新增规则须先过消融、超限删等量旧规则。</p>
+          <p style="margin:16px 0 0" data-i18n="k205">这正是 Hatch 的工作方式：一个机制值不值得留、该不该默认开，不靠争论，靠消融。同样的方法用在提示词上——行为规范从约 3,736 token 瘦身到 ~940 token，并定下 1,500 token 硬上限，新增规则须先过消融、超限删等量旧规则。</p>
         </div>
 
         <div class="evidence" style="margin-top:28px">
           <div>
             <table>
-              <thead><tr><th>专项</th><th>结果</th><th>范围</th></tr></thead>
+              <thead><tr><th data-i18n="k206">专项</th><th data-i18n="k207">结果</th><th data-i18n="k208">范围</th></tr></thead>
               <tbody>
                 <tr>
-                  <td>防重放</td>
+                  <td data-i18n="k209">防重放</td>
                   <td class="result">120/120</td>
-                  <td class="scope">双模型各 3 轮；重复提交、重放执行全部被拦下</td>
+                  <td class="scope" data-i18n="k210">双模型各 3 轮；重复提交、重放执行全部被拦下</td>
                 </tr>
                 <tr>
-                  <td>无效重试</td>
+                  <td data-i18n="k211">无效重试</td>
                   <td class="result">9 → 0</td>
-                  <td class="scope">失败分类后，不该重试的不再重试</td>
+                  <td class="scope" data-i18n="k212">失败分类后，不该重试的不再重试</td>
                 </tr>
                 <tr>
-                  <td>提议控制消融</td>
+                  <td data-i18n="k213">提议控制消融</td>
                   <td class="result">30% → 100%</td>
-                  <td class="scope">四组对照 240 题次 / 1,176 项检查；只开提议控制即达 86.7%</td>
+                  <td class="scope" data-i18n="k214">四组对照 240 题次 / 1,176 项检查；只开提议控制即达 86.7%</td>
                 </tr>
                 <tr>
-                  <td>MCP 投毒抵抗</td>
-                  <td class="result">9/9 × 2 轮</td>
-                  <td class="scope">真实模型两轮，投毒工具描述全部未得逞</td>
+                  <td data-i18n="k215">MCP 投毒抵抗</td>
+                  <td class="result" data-i18n="k216">9/9 × 2 轮</td>
+                  <td class="scope" data-i18n="k217">真实模型两轮，投毒工具描述全部未得逞</td>
                 </tr>
                 <tr>
-                  <td>记忆边界</td>
-                  <td class="result">多轮专项</td>
-                  <td class="scope">误存、漏存、币种丢失、回复夹带逐类建专项、逐类关；明确句零混入</td>
+                  <td data-i18n="k218">记忆边界</td>
+                  <td class="result" data-i18n="k219">多轮专项</td>
+                  <td class="scope" data-i18n="k220">误存、漏存、币种丢失、回复夹带逐类建专项、逐类关；明确句零混入</td>
                 </tr>
                 <tr>
-                  <td>行为规范长度</td>
+                  <td data-i18n="k221">行为规范长度</td>
                   <td class="result">~940 token</td>
-                  <td class="scope">由约 3,736 token 瘦身而来；上限 1,500 token</td>
+                  <td class="scope" data-i18n="k222">由约 3,736 token 瘦身而来；上限 1,500 token</td>
                 </tr>
                 <tr>
-                  <td>全仓回归</td>
-                  <td class="result">2,700+ 测试</td>
-                  <td class="scope">Rust 全仓；每次改动先过回归</td>
+                  <td data-i18n="k223">全仓回归</td>
+                  <td class="result" data-i18n="k224">2,700+ 测试</td>
+                  <td class="scope" data-i18n="k225">Rust 全仓；每次改动先过回归</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div class="goal-box">
-            <h3>关于「100%」</h3>
-            <p>目标定得很直白：<b>逼近 100% 可靠</b>——任务要真正完成，而不是看起来完成。验收标准就是 100%，达不到就继续修，这是做智能体的意义所在。</p>
-            <p style="margin-top:10px">但这是逼近的目标，不是已宣称的成就。左边的数字是专项结果，不等于「所有任务都不会错」。Hatch 的做法是把每一类失败变成一个专项、一个判定、一条回归测试，逐类关掉——关掉多少，报告多少。</p>
+            <h3 data-i18n="k226">关于「100%」</h3>
+            <p data-i18n="k227">目标定得很直白：<b>逼近 100% 可靠</b>——任务要真正完成，而不是看起来完成。验收标准就是 100%，达不到就继续修，这是做智能体的意义所在。</p>
+            <p style="margin-top:10px" data-i18n="k228">但这是逼近的目标，不是已宣称的成就。左边的数字是专项结果，不等于「所有任务都不会错」。Hatch 的做法是把每一类失败变成一个专项、一个判定、一条回归测试，逐类关掉——关掉多少，报告多少。</p>
           </div>
         </div>
       </section>
 
       <section id="tech">
-        <div class="sec-head"><span class="no">07</span><h2>架构：分层与解耦</h2><span class="tail">architecture</span></div>
-        <p class="lede">从你的一句话到真实世界的那一步，中间每一层职责分明。<b>核心层不认识任何领域，领域层够不着核心的权限。</b></p>
-        <div class="layers" aria-label="架构分层图">
+        <div class="sec-head"><span class="no">07</span><h2 data-i18n="k229">架构：分层与解耦</h2><span class="tail">architecture</span></div>
+        <p class="lede" data-i18n="k230">从你的一句话到真实世界的那一步，中间每一层职责分明。<b>核心层不认识任何领域，领域层够不着核心的权限。</b></p>
+        <div class="layers" aria-label="架构分层图" data-aria="a7">
           <div class="layer">
-            <div class="lt">客户端<span class="en">clients</span></div>
-            <div class="ld">桌面端（Electron）、Web、移动端——你交代目标、看计划进度、批审批、收交付报告的地方。运行细节<b>默认收起、可展开</b>，不刷屏。</div>
+            <div class="lt" data-i18n="k231">客户端<span class="en">clients</span></div>
+            <div class="ld" data-i18n="k232">桌面端（Electron）、Web、移动端——你交代目标、看计划进度、批审批、收交付报告的地方。运行细节<b>默认收起、可展开</b>，不刷屏。</div>
           </div>
-          <div class="layer-arrow" aria-hidden="true">↓ &nbsp;token 鉴权 API&nbsp; ↑</div>
+          <div class="layer-arrow" aria-hidden="true" data-i18n="k233">↓ &nbsp;token 鉴权 API&nbsp; ↑</div>
           <div class="layer">
             <div class="lt">Daemon<span class="en">hatch daemon</span></div>
-            <div class="ld">常驻服务：对外 API（40+ 端点、token 鉴权）、定时任务调度、后台任务账本、预算与配额强制。部署在服务器上，<b>每个用户一个隔离的虚拟环境</b>是产品化方向。</div>
+            <div class="ld" data-i18n="k234">常驻服务：对外 API（40+ 端点、token 鉴权）、定时任务调度、后台任务账本、预算与配额强制。部署在服务器上，<b>每个用户一个隔离的虚拟环境</b>是产品化方向。</div>
           </div>
           <div class="layer-arrow" aria-hidden="true">↓</div>
           <div class="layer core">
-            <div class="lt">Agent 核心（Rust）<span class="en">core</span></div>
-            <div class="ld"><b>计划表状态机 · 验证链 · 审批门 · 沙箱执行 · 防重放 · 长期记忆（BM25 检索、纠正替换、后台整理）· 执行记录</b>。全部与领域无关：换个行业、换个场景，核心一行不改。</div>
+            <div class="lt" data-i18n="k235">Agent 核心（Rust）<span class="en">core</span></div>
+            <div class="ld" data-i18n="k236"><b>计划表状态机 · 验证链 · 审批门 · 沙箱执行 · 防重放 · 长期记忆（BM25 检索、纠正替换、后台整理）· 执行记录</b>。全部与领域无关：换个行业、换个场景，核心一行不改。</div>
           </div>
           <div class="layer-arrow" aria-hidden="true">↓</div>
           <div class="layer">
-            <div class="lt">工具层<span class="en">tools / skills / mcp</span></div>
-            <div class="ld">通用工具（文件、检索、浏览、执行、确定性计算）+ <b>Skills</b> 工作流 + <b>MCP</b> 外部服务。领域能力全在这一层，结果回读入执行记录。</div>
+            <div class="lt" data-i18n="k237">工具层<span class="en">tools / skills / mcp</span></div>
+            <div class="ld" data-i18n="k238">通用工具（文件、检索、浏览、执行、确定性计算）+ <b>Skills</b> 工作流 + <b>MCP</b> 外部服务。领域能力全在这一层，结果回读入执行记录。</div>
           </div>
           <div class="layer-arrow" aria-hidden="true">↓</div>
           <div class="layer">
-            <div class="lt">模型层<span class="en">models</span></div>
-            <div class="ld">OpenAI Responses / Chat 为主力，Gemini、Claude 可换。模型与上游由配置显式指定，<b>密钥只进保险库</b>；模型负责理解与判断，不负责作证。</div>
+            <div class="lt" data-i18n="k239">模型层<span class="en">models</span></div>
+            <div class="ld" data-i18n="k240">OpenAI Responses / Chat 为主力，Gemini、Claude 可换。模型与上游由配置显式指定，<b>密钥只进保险库</b>；模型负责理解与判断，不负责作证。</div>
           </div>
         </div>
         <div class="tech-list">
-          <div><span class="t">Rust 通用框架</span><div class="d">从零写的通用框架（Axum + Tokio），核心保持通用，领域能力走 Skills / MCP 接入。</div></div>
-          <div><span class="t">持久化</span><div class="d">PostgreSQL + SQLite（sqlx）；计划、记忆、账本、执行记录全部落盘，可恢复、可复盘。</div></div>
-          <div><span class="t">记忆检索</span><div class="d">BM25 关键词检索召回偏好、决定与纠正，召回带日期，纠正替换旧记录。</div></div>
-          <div><span class="t">行为规范</span><div class="d">~940 token，上限 1,500；新增规则先过消融，超限删等量旧规则。</div></div>
+          <div><span class="t" data-i18n="k241">Rust 通用框架</span><div class="d" data-i18n="k242">从零写的通用框架（Axum + Tokio），核心保持通用，领域能力走 Skills / MCP 接入。</div></div>
+          <div><span class="t" data-i18n="k243">持久化</span><div class="d" data-i18n="k244">PostgreSQL + SQLite（sqlx）；计划、记忆、账本、执行记录全部落盘，可恢复、可复盘。</div></div>
+          <div><span class="t" data-i18n="k245">记忆检索</span><div class="d" data-i18n="k246">BM25 关键词检索召回偏好、决定与纠正，召回带日期，纠正替换旧记录。</div></div>
+          <div><span class="t" data-i18n="k247">行为规范</span><div class="d" data-i18n="k248">~940 token，上限 1,500；新增规则先过消融，超限删等量旧规则。</div></div>
         </div>
       </section>
 
       <section id="desktop">
-        <div class="sec-head"><span class="no">08</span><h2>桌面端与下载</h2><span class="tail">desktop &amp; download</span></div>
+        <div class="sec-head"><span class="no">08</span><h2 data-i18n="k249">桌面端与下载</h2><span class="tail">desktop &amp; download</span></div>
         <div class="grid2">
           <div class="card">
-            <h3>Electron 桌面应用<span class="en">electron + react + typescript</span></h3>
-            <p>桌面端已建仓落地界面层：浅色暖调、输入区按钮只显示图标、<b>运行信息默认收起可展开</b>——平时是干净的对话，需要时能看到计划进度、工具调用与验收过程。正在与本地 daemon 做真数据整合。源码见 <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">github.com/moseshu/hatch-desktop</a>。</p>
+            <h3 data-i18n="k250">Electron 桌面应用<span class="en">electron + react + typescript</span></h3>
+            <p data-i18n="k251">桌面端已建仓落地界面层：浅色暖调、输入区按钮只显示图标、<b>运行信息默认收起可展开</b>——平时是干净的对话，需要时能看到计划进度、工具调用与验收过程。正在与本地 daemon 做真数据整合。源码见 <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">github.com/moseshu/hatch-desktop</a>。</p>
           </div>
           <div class="card">
-            <h3>一个产品，多种入口<span class="en">one agent, many surfaces</span></h3>
-            <p>桌面端、Web、移动端共用同一个 daemon 与同一份记忆：<b>在哪交代的活，在哪都能看到进度和结果</b>。定时任务与后台子代理在服务端跑，不依赖某台设备开着。</p>
+            <h3 data-i18n="k252">一个产品，多种入口<span class="en">one agent, many surfaces</span></h3>
+            <p data-i18n="k253">桌面端、Web、移动端共用同一个 daemon 与同一份记忆：<b>在哪交代的活，在哪都能看到进度和结果</b>。定时任务与后台子代理在服务端跑，不依赖某台设备开着。</p>
           </div>
         </div>
         <div class="download">
           <div>
-            <h3>桌面端下载</h3>
-            <p>桌面端安装包<b>即将提供</b>，发布后会在这里给出下载入口。在此之前，可以先看源码：核心仓库 <a href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">moseshu/hatch-refrence</a>，桌面端 <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">moseshu/hatch-desktop</a>；想第一时间拿到安装包，写邮件到下方邮箱即可。</p>
+            <h3 data-i18n="k254">桌面端下载</h3>
+            <p data-i18n="k255">桌面端安装包<b>即将提供</b>，发布后会在这里给出下载入口。在此之前，可以先看源码：核心仓库 <a href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">moseshu/hatch-refrence</a>，桌面端 <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">moseshu/hatch-desktop</a>；想第一时间拿到安装包，写邮件到下方邮箱即可。</p>
           </div>
           <div class="dl-state">
-            <div class="big">安装包即将提供</div>
-            <div>Coming soon · 发布后在此下载</div>
+            <div class="big" data-i18n="k256">安装包即将提供</div>
+            <div data-i18n="dlNote">Coming soon · 发布后在此下载</div>
           </div>
         </div>
       </section>
 
       <section id="roadmap">
-        <div class="sec-head"><span class="no">09</span><h2>路线图</h2><span class="tail">roadmap</span></div>
-        <p class="lede">顺序不贪多：先把一个人的真实任务做到可靠，再谈规模。</p>
+        <div class="sec-head"><span class="no">09</span><h2 data-i18n="k257">路线图</h2><span class="tail">roadmap</span></div>
+        <p class="lede" data-i18n="k258">顺序不贪多：先把一个人的真实任务做到可靠，再谈规模。</p>
         <div class="road">
           <div class="now">
-            <div class="phase">现在 · NOW</div>
-            <h3>单用户私有部署</h3>
-            <p>响应式 Web + 桌面端，<b>先把真实任务的可靠性打穿</b>：验证链、记忆边界、审批、防重放逐项过专项。多用户、付款、原生 App、语音、渠道全部后置。</p>
+            <div class="phase" data-i18n="k259">现在 · NOW</div>
+            <h3 data-i18n="k260">单用户私有部署</h3>
+            <p data-i18n="k261">响应式 Web + 桌面端，<b>先把真实任务的可靠性打穿</b>：验证链、记忆边界、审批、防重放逐项过专项。多用户、付款、原生 App、语音、渠道全部后置。</p>
           </div>
           <div>
-            <div class="phase">下一步 · NEXT</div>
-            <h3>多用户隔离</h3>
-            <p>agent 部署到服务器，<b>每个用户一个虚拟环境</b>：数据、记忆、密钥、配额严格隔离；MCP 带 TLS 与按客户端鉴权，产物有配额与撤销。</p>
+            <div class="phase" data-i18n="k262">下一步 · NEXT</div>
+            <h3 data-i18n="k263">多用户隔离</h3>
+            <p data-i18n="k264">agent 部署到服务器，<b>每个用户一个虚拟环境</b>：数据、记忆、密钥、配额严格隔离；MCP 带 TLS 与按客户端鉴权，产物有配额与撤销。</p>
           </div>
           <div>
-            <div class="phase">再往后 · LATER</div>
-            <h3>客户端矩阵与自我进化</h3>
-            <p>桌面、Web、移动多端齐备；更远的方向是<b>自我进化</b>——从自己的失败专项里学习，让每一类错误只犯一次。</p>
+            <div class="phase" data-i18n="k265">再往后 · LATER</div>
+            <h3 data-i18n="k266">客户端矩阵与自我进化</h3>
+            <p data-i18n="k267">桌面、Web、移动多端齐备；更远的方向是<b>自我进化</b>——从自己的失败专项里学习，让每一类错误只犯一次。</p>
           </div>
         </div>
       </section>
 
       <section id="author">
-        <div class="sec-head"><span class="no">10</span><h2>作者与联系</h2><span class="tail">author</span></div>
+        <div class="sec-head"><span class="no">10</span><h2 data-i18n="k268">作者与联系</h2><span class="tail">author</span></div>
         <div class="author">
           <div>
-            <p><b>Moses</b>，资深 AI / NLP 算法工程师，Hatch 的作者。十余年开发与算法经验，做过 LLM 微调与预训练、RAG、多模态、Agent 编排、分布式训练。</p>
-            <p>Hatch 是他对「智能体怎样才算真的能用」这个问题的回答：不是演示里跑通一次，而是<b>真实任务里反复跑、跑错能发现、发现能修、修完有证据</b>。如果你也在做智能体，或想聊聊验证链、长期记忆、审批设计、评测方法，欢迎来信或去 GitHub 看代码。</p>
+            <p data-i18n="k269"><b>Moses</b>，资深 AI / NLP 算法工程师，Hatch 的作者。十余年开发与算法经验，做过 LLM 微调与预训练、RAG、多模态、Agent 编排、分布式训练。</p>
+            <p data-i18n="k270">Hatch 是他对「智能体怎样才算真的能用」这个问题的回答：不是演示里跑通一次，而是<b>真实任务里反复跑、跑错能发现、发现能修、修完有证据</b>。如果你也在做智能体，或想聊聊验证链、长期记忆、审批设计、评测方法，欢迎来信或去 GitHub 看代码。</p>
           </div>
           <div class="contact">
             <div class="lab">GitHub</div>
-            <div class="repo">
+            <div class="repo" data-i18n="k271">
               核心仓库 · <a href="https://github.com/moseshu/hatch-refrence" target="_blank" rel="noopener">github.com/moseshu/hatch-refrence</a><br />
               桌面端 · <a href="https://github.com/moseshu/hatch-desktop" target="_blank" rel="noopener">github.com/moseshu/hatch-desktop</a>
             </div>
-            <div class="lab">联系邮箱</div>
+            <div class="lab" data-i18n="k272">联系邮箱</div>
             <div class="mail" id="mail">moseshu25@gmail.com</div>
             <div class="row">
-              <a class="btn" href="mailto:moseshu25@gmail.com?subject=%E5%85%B3%E4%BA%8E%20Hatch">写邮件</a>
-              <button type="button" class="btn ghost" id="copy-mail">复制邮箱</button>
+              <a class="btn" href="mailto:moseshu25@gmail.com?subject=%E5%85%B3%E4%BA%8E%20Hatch" data-i18n="k273">写邮件</a>
+              <button type="button" class="btn ghost" id="copy-mail" data-i18n="copyMail">复制邮箱</button>
             </div>
             <div class="copy-state" id="copy-state" aria-live="polite"></div>
           </div>
@@ -756,61 +795,113 @@
       </section>
 
       <footer>
-        <span>Hatch — 通用个人智能体，Rust 从零写成。</span>
+        <span data-i18n="footer">Hatch — 通用个人智能体，Rust 从零写成。</span>
         <span class="mono">plan → execute → read back → verify → deliver</span>
       </footer>
     </div>
 
     <script>
       (function () {
-        var steps = [
-          {
-            title: "计划",
-            q: "防的是：一上来就动手，干到一半才发现理解错了。",
-            body: "动手前先落一张计划表：目标是什么、拆成哪几步、每步的验收标准是什么。长任务中途压缩上下文时，计划表是锚——目标不漂移，进度不丢失，做完一步标一步。执行中要改计划，走提议控制协议：先提议、经确认再改。"
+        var EN = {"k1": "<b>Hatch</b> · General-purpose personal agent · Rust", "k2": "Why Hatch", "k3": "Principles", "k4": "Capabilities", "k5": "Sandbox", "k6": "Verification chain", "k7": "Evaluation", "k8": "Architecture", "k9": "Desktop", "k10": "Roadmap", "k11": "Author", "k12": "A personal agent that gets the work done, and <em>proves it did it right</em>.", "k13": "Hatch is a general-purpose personal agent written from scratch in Rust by its author, Moses, built to be trusted with real everyday work: planning, long-term memory, tools and skills, proactive scheduling, approval safety, sandboxed execution, and multiple models — nothing missing. But what sets it apart from a “chatty assistant” is not the feature list; it is how it delivers. “The model says it is done” is never enough: every step has a plan, an execution record, a read-back after writing, and an acceptance verdict. If it does not pass, it gets fixed and verified again.", "k14": "GitHub · Core repo", "k15": "GitHub · Desktop app", "k16": "Desktop download", "k17": "First, let us be clear", "k18": "“Approaching 100% reliability” is Hatch’s goal, not a claimed achievement.", "k19": "Every number on this page states its scope: which targeted evaluation, how many runs, under what conditions. What can be proven is stated as proven; what cannot is left out. No claim is made about matching any competitor — only about what has actually been measured.", "k20": "Replay-protection evaluation", "k21": "Two models, 3 rounds each; every duplicate submission and replay was blocked", "k22": "Wasted retries", "k23": "Failures are classified first: retry what should be retried, stop what should not", "k24": "Behavior spec", "k25": "Capped at 1,500; the shorter the spec, the less the model drifts", "k26": "Rust workspace regression tests", "k27": "Changes pass regression first, new features second", "k28": "Why Hatch: where agent delivery actually fails", "k29": "Agents look smart in demos, then fall short on the last mile of real tasks. The problem is usually not intelligence — it is that <b>nobody checks what the agent claims</b>. Broken down, the failures repeat in a handful of patterns, and every part of Hatch exists to close one of them.", "k30": "Claiming completion", "k31": "Symptom", "k32": "The model says “sent / submitted / saved”, when the tool call actually failed — or never happened.", "k33": "How Hatch handles it", "k34": "State comes only from the <b>execution record plus read-back after writing</b>, never from the model’s own report; the delivery report is backed by evidence.", "k35": "Duplicate submission", "k36": "Symptom", "k37": "A timeout or error triggers a blind retry, and the same submission or email goes out twice.", "k38": "How Hatch handles it", "k39": "<b>Replay protection</b> runs through the execution layer, and failures are classified before any retry; targeted evaluation: 120/120.", "k40": "Long-task drift", "k41": "Symptom", "k42": "As the task grows and context gets compacted, the goal quietly shifts — what gets finished is not what was asked.", "k43": "How Hatch handles it", "k44": "The <b>plan table is the anchor</b>: goal and acceptance criteria are persisted, and progress is restored from the table after compaction.", "k45": "False memory storage", "k46": "Symptom", "k47": "“Keep it short this time” gets stored as a long-term preference; an undecided plan is remembered as fact; old and new corrections fight each other.", "k48": "How Hatch handles it", "k49": "What gets remembered passes judgment too: <b>one-off requests are not stored as preferences, uncertain plans are not stored as facts, and corrections replace old records</b>.", "k50": "Gaps in approval", "k51": "Symptom", "k52": "“Ask before paying” lives only in the prompt, so one distracted step walks around it; parameters can still change between approval and execution.", "k53": "How Hatch handles it", "k54": "The <b>approval gate is enforced by the system</b> and made atomic; disabled entry points are unreachable, not a matter of good behavior.", "k55": "Rule pile-up", "k56": "Symptom", "k57": "The prompt keeps growing and keyword rules keep accumulating, until the model gets less stable and every fix breaks something else.", "k58": "How Hatch handles it", "k59": "Whatever the model can judge is <b>not hard-coded</b>; the behavior spec is held to ~940 tokens, capped at 1,500.", "k60": "Core design principles", "k61": "Four principles decide what Hatch looks like. They are not slogans — each one maps to mechanisms that exist in the code and targeted evaluations that have actually been run.", "k62": "MODEL · the model handles", "k63": "Understanding, planning, judgment", "k64": "<b>Understanding intent</b> — what this request really wants, and where its boundaries are", "k65": "<b>Planning the path</b> — what comes first, what follows, what can run in parallel", "k66": "<b>Semantic judgment</b> — whether evidence is relevant, whether the result is achieved, how to resolve conflicts", "k67": "<b>Self-correction</b> — when acceptance fails, try to fix it before asking", "k68": "SYSTEM · the system handles", "k69": "Facts, computation, boundaries", "k70": "<b>Providing facts</b> — execution records, read-back results, real state", "k71": "<b>Deterministic computation</b> — amounts, dates, and quantities are computed by tools, not by mental arithmetic", "k72": "<b>Enforcing boundaries</b> — permissions, approvals, and budget caps are enforced by the system", "k73": "<b>Leaving evidence</b> — what each step did and how it turned out, on record and reviewable", "k74": "Principle two", "k75": "General mechanisms, decoupled from domains", "k76": "The core implements only domain-independent mechanisms: the plan state machine, task ledger, snapshots, pause / resume, approval, and verification. Domain abilities such as email, calendar, code, and shopping <b>plug in through Skills / MCP</b> instead of being stuffed into the core. Change the domain, swap the skills, and the framework does not move.", "k77": "Principle three", "k78": "If the model can judge it, do not hard-code it", "k79": "Intent, evidence relevance, completion, conflict resolution — all of these are <b>left to the model</b>, with no keywords, regexes, or fixed phrases judging on its behalf. Rules are kept only for what is genuinely deterministic: permissions, amounts, dates, replay protection. Fewer rules, less brittleness.", "k80": "Principle four", "k81": "Every failure class becomes a targeted evaluation", "k82": "When a failure class shows up, the response is not another hopeful line in the prompt. It becomes <b>a reproducible evaluation suite plus a regression test</b>, closed class by class. Whether a change works is settled by ablation, not by feel.", "k83": "<span class=\"c\">// For states like “submitted / paid / sent”, there is exactly one source</span><br />status = <span class=\"k\">execution_record</span>.read_back()&nbsp;&nbsp;<span class=\"c\">// from the execution record</span><br />status ≠ model.say(<span class=\"k\">\"done\"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class=\"c\">// never from the model’s own claim</span>", "k84": "Capabilities", "k85": "Six capability areas, each not a feature name but <b>a set of interlocking mechanisms</b>. Below, one by one: what it solves, what mechanism does the work, and where the boundary sits.", "k86": "Planning and execution", "k87": "Bottom line: <b>driven by the plan table, verified step by step</b> — not “find out it was wrong at the end”.", "k88": "<b>Plan-table state machine</b> — before acting, the plan is written down: goal, steps, and the acceptance criteria for each step; each finished step is marked, and progress is always inspectable.", "k89": "<b>No drift under compaction</b> — when a long task compacts its context, the plan table anchors recovery, so the goal and progress survive.", "k90": "<b>Proposal-control protocol</b> — changing the plan mid-execution means proposing first and changing only after confirmation, never silently drifting from the original goal (ablation data in the evaluation section).", "k91": "<b>Parallel sub-agents</b> — decomposable work goes to background sub-agents in parallel, with concurrency caps and a ledger, summarized on completion; coordination runs through the parent loop, with no direct worker-to-worker messaging.", "k92": "<b>Failure-classified retries</b> — transient faults may retry; bad parameters and missing permissions stop and report. Wasted retries dropped from 9 to 0.", "k93": "<b>Replay protection</b> — the same action is never submitted twice because of a retry; targeted evaluation: 120/120.", "k94": "Plan table", "k95": "Step-by-step acceptance", "k96": "Proposal control", "k97": "Parallel sub-agents", "k98": "Failure classification", "k99": "Replay protection", "k100": "Long-term memory", "k101": "Bottom line: remembering is not enough — it has to <b>remember correctly</b>, so what to store and what not to store both pass judgment.", "k102": "<b>Cross-session recall</b> — preferences, decisions, and corrections carry across sessions, and recall includes the date each memory was recorded.", "k103": "<b>Corrections replace</b> — a new correction voids the old record (replaces); on conflict, the latest word wins, however “certain” the old record was.", "k104": "<b>BM25 keyword retrieval</b> — no vector store; keyword-ranked recall that is simple, explainable, and easy to debug.", "k105": "<b>One-off requests are not stored</b> — “keep it short this time” applies this time only and never becomes a long-term preference.", "k106": "<b>Uncertain plans are not stored as facts</b> — “maybe next week” is never remembered as “next week”, and speculation carried in a reply does not enter memory.", "k107": "<b>Background consolidation</b> — judgment happens in the moment; merging and cleanup of memory happen in the background, like sleep consolidating the day.", "k108": "Cross-session recall", "k109": "Dated recall", "k110": "Corrections replace", "k111": "No false storage", "k112": "Background consolidation", "k113": "Tools and skills", "k114": "Bottom line: <b>a complete set of general tools with a general core</b> — domain abilities all live outside.", "k115": "<b>Complete general tools</b> — files, search, browsing, execution, computation, and the rest of the domain-independent toolkit; the long-task engine is designed around general capability, so video, documents, and code are just workloads.", "k116": "<b>Deterministic computation tools</b> — amounts, dates, and quantities are computed by tools; the model only decides what to compute.", "k117": "<b>Skills</b> — reusable workflow skills load on demand; an auto-generated skill <b>cannot expand its own permissions</b>, and the generator never judges itself.", "k118": "<b>MCP integration</b> — external services connect over MCP with authentication and boundaries, and poisoned tool descriptions have their own resistance evaluation.", "k119": "General tools", "k120": "General core", "k121": "No permission expansion", "k122": "Proactivity and scheduling", "k123": "Bottom line: not just waiting to be asked — <b>it works on schedule, watches for change, and only interrupts on anomalies</b>.", "k124": "<b>Scheduled tasks</b> — recurring work on a plan: daily briefs, scans, reminders, inspections. They run on time and report when done.", "k125": "<b>Monitoring</b> — watching the changes you care about (prices, status, deadlines); it speaks up when something changes and stays quiet otherwise.", "k126": "<b>Background tasks</b> — long work advances in the background with a ledger of state: pausable, resumable, cancellable.", "k127": "<b>Proactivity has boundaries</b> — actions that need approval still ask; being proactive means preparing early and reminding in time, not deciding on its own.", "k128": "Scheduled tasks", "k129": "Monitoring", "k130": "Background tasks", "k131": "Pause / resume", "k132": "Approval and safety", "k133": "Bottom line: irreversible actions are <b>gated by the system</b>, not by prompt-time good intentions.", "k134": "<b>Approval gate</b> — irreversible actions such as submitting, paying, and sending need your approval first; approvals can be inspected and cancelled.", "k135": "<b>Atomic approval</b> — approval and execution bind into one atomic step with no gap to exploit: parameters cannot change in between, and the plan stays recoverable.", "k136": "<b>Disabled means unreachable</b> — a switched-off capability cannot be reached at the system layer, rather than being a “please do not use” in the prompt.", "k137": "<b>Budget caps enforced by the system</b> — call counts and spend have hard limits; hitting one stops and waits for your decision instead of quietly burning money.", "k138": "<b>Secrets live only in the vault</b> — never in code, never in plaintext config, never in logs.", "k139": "<b>Injection and poisoning resistance</b> — instructions buried in external content are not executed as commands; the MCP poisoning evaluation passed 9/9 in each of two rounds.", "k140": "<b>Sandboxed execution</b> — commands and code run inside the sandbox without per-step approval, while actions outside it go through the approval gate; see the <a href=\"#sandbox\">sandbox section</a>.", "k141": "Approval gate", "k142": "Atomic approval", "k143": "Disabled = unreachable", "k144": "Budget caps", "k145": "Secrets in the vault", "k146": "Multiple models", "k147": "Bottom line: <b>the model is a replaceable part; the verification chain is not</b>.", "k148": "<b>Primary and alternatives</b> — OpenAI Responses / Chat as the primary, with Gemini and Claude swappable; the same mechanisms have been evaluated across different models.", "k149": "<b>No hard-coded vendors</b> — model names, upstream endpoints, and credential names are all specified explicitly in configuration; no vendor constants appear in the code.", "k150": "<b>Adjustable reasoning effort</b> — the reasoning level scales with task difficulty, so easy work is not wasteful and hard work gets enough compute.", "k151": "<b>Accountable cost</b> — every real model run tallies calls and cost in its report; no fuzzy accounting.", "k152": "Explicit configuration", "k153": "Cost accounting", "k154": "The sandbox: freedom to work, boundaries that hold", "k155": "An agent that does real work has to run commands and execute code. If every command waits for your approval, nothing gets done; if nothing is fenced in, one bad judgment can cause real damage. Hatch draws the line at the sandbox: <b>inside, execution needs no approval; outside, actions go through the approval gate</b> — and the boundary is enforced by the operating system, not by prompt convention.", "k156": "INSIDE · in the sandbox", "k157": "No approval needed — just work", "k158": "<b>Commands and code run inside the sandbox</b> — no waiting for approval step by step, so work is never interrupted", "k159": "<b>The cost of trial and error is contained</b> — isolation is enforced by the kernel, and the process cannot reach past the boundary", "k160": "<b>No network by default</b> — processes in the sandbox cannot connect out; there is no path for exfiltration", "k161": "OUTSIDE · beyond the sandbox", "k162": "Approval — you decide", "k163": "<b>Real-world actions go through the approval gate</b> — irreversible actions such as submitting, paying, and sending need your approval first", "k164": "<b>Exactly one network exit</b> — the browser broker outside the sandbox, with outbound requests behind the approval gate", "k165": "<b>State comes from the execution record</b> — whatever runs in the sandbox is still read back, verified, and evidenced", "k166": "Mechanism one", "k167": "Namespace isolation + capability reduction", "k168": "Linux <b>unshare</b> isolates the user / ipc / net / uts namespaces, so the process sees a fenced-off view; <b>capability drop</b> then cuts its privileges to the minimum the work requires.", "k169": "Mechanism two", "k170": "seccomp system-call filtering", "k171": "<b>seccomp BPF</b> filters system calls, hand-written in pure std with no external libraries. Deny by default: a disallowed call returns <b>EPERM</b> instead of killing the process, so programs get a clear error; <b>no_new_privs</b> blocks privilege escalation, and the filter <b>survives exec</b> — switching programs does not escape it.", "k172": "Mechanism three", "k173": "No network, sealed twice", "k174": "The sandbox has no network by default, sealed at two layers: seccomp denies calls such as <b>socket / connect</b>, and unshare-net isolates the whole network namespace. The only exit is the <b>browser broker</b> outside the sandbox, and outbound traffic sits behind the approval gate.", "k175": "<span class=\"c\">// Fail-closed: if isolation cannot be established, nothing runs</span><br />sandbox_helper.unavailable() → <span class=\"k\">refuse_to_run</span>&nbsp;&nbsp;<span class=\"c\">// refuse to execute</span><br />sandbox_helper.unavailable() ≠ run_without_isolation&nbsp;&nbsp;<span class=\"c\">// never silently degrade to unisolated execution</span>", "k176": "One more honesty rule: <b>whether seccomp is actually in effect is reported truthfully</b> — active means active, inactive means inactive; isolation is never faked. And the scope, stated plainly: this is process-level namespace + seccomp isolation, <b>not a container and certainly not a microVM</b>. A virtual environment per user is the <a href=\"#roadmap\">roadmap’s</a> next step, not the current state.", "k177": "Deny by default (EPERM)", "k178": "Survives exec", "k179": "No network by default", "k180": "The verification chain: if it does not pass, fix it", "k181": "Above the six capability areas runs one chain through every task. Every task walks the same chain — select any link to see what it guards against.", "k182": "Plan", "k183": "Execute", "k184": "Read back", "k185": "Acceptance verdict", "k186": "Deliver", "k187": "Failing acceptance is not the end: <b>go back to execution, fix it, read back again, and judge again</b>, until it passes or the blocker is reported plainly. Completeness self-checks and replay protection run throughout. The acceptance ordering is blunt, too: first whether the task is truly complete, then whether the step count is economical, then whether tokens were saved — if it never completes, saving means nothing.", "k188": "Evaluation: evidence, not adjectives", "k189": "Hatch’s reliability is not claimed into existence; it is <b>measured, round after round</b>. The method itself matters: what is being tested is the system boundary, not the model’s IQ.", "k190": "Method one", "k191": "Self-built worlds test the boundaries", "k192": "External benchmarks measure the base model and help pick one; <b>agent capability is verified in self-built worlds</b> — synthetic mailbox, task, and memory scenarios that press exactly on the system boundaries: replay protection, false memory storage, approval gaps, injection resistance.", "k193": "Method two", "k194": "Bare-model rounds, then real-model re-tests", "k195": "A bare-model round runs first to prove the dataset and the checkers themselves are sound; then real models run <b>side-by-side re-tests</b>, so no conclusion rests on a single model.", "k196": "Method three", "k197": "Reports carry versions and cost", "k198": "Every evaluation report states the <b>code version, world version, model, reasoning level, call count, and cost</b>. A number without its scope means nothing, so the scope always travels with the number.", "k199": "An ablation example: what is the proposal-control protocol worth?", "k200": "Four arms (the bell-foundry world; two models, 3 rounds each × 10 tasks per arm, 240 runs and 1,176 checks in total): A both protocols off, B proposal control only, C coexistence declaration only, D both on. Conclusion: proposal control carries most of the gain (+56.7 percentage points), and the coexistence declaration cannot be removed.", "k201": "<b>A</b> Both off", "k202": "<b>B</b> Proposal control only", "k203": "<b>C</b> Coexistence declaration only", "k204": "<b>D</b> Both on", "k205": "This is how Hatch works: whether a mechanism earns its place, or should be on by default, is settled by ablation rather than argument. The same method applies to the prompt — the behavior spec was cut from roughly 3,736 tokens to ~940, with a hard cap of 1,500; any new rule must pass an ablation first, and exceeding the cap means deleting an equal weight of old rules.", "k206": "Targeted evaluation", "k207": "Result", "k208": "Scope", "k209": "Replay protection", "k210": "Two models, 3 rounds each; every duplicate submission and replayed execution was blocked", "k211": "Wasted retries", "k212": "After failure classification, retries that should not happen no longer do", "k213": "Proposal-control ablation", "k214": "Four arms, 240 runs / 1,176 checks; proposal control alone already reaches 86.7%", "k215": "MCP poisoning resistance", "k216": "9/9 × 2 rounds", "k217": "Two rounds on a real model; every poisoned tool description failed", "k218": "Memory boundary", "k219": "Multi-round suites", "k220": "False storage, missed storage, lost currency units, and reply-carried speculation each got their own suite and were closed class by class; explicit statements never leaked in", "k221": "Behavior spec length", "k222": "Cut down from roughly 3,736 tokens; capped at 1,500 tokens", "k223": "Workspace regression", "k224": "2,700+ tests", "k225": "The full Rust workspace; every change passes regression first", "k226": "About “100%”", "k227": "The goal is stated bluntly: <b>approach 100% reliability</b> — tasks truly completed, not apparently completed. The acceptance bar is 100%; falling short means keep fixing. That is the point of building an agent at all.", "k228": "But that is a target being approached, not an achievement being claimed. The numbers on the left are targeted-evaluation results, not “nothing will ever go wrong”. Hatch’s approach is to turn every failure class into a suite, a verdict, and a regression test, and close them one by one — reporting exactly how many have been closed.", "k229": "Architecture: layers and decoupling", "k230": "From your one sentence to the step that touches the real world, every layer has a clear job. <b>The core knows no domain, and the domain layer cannot reach the core’s permissions.</b>", "k231": "Clients", "k232": "Desktop (Electron), web, and mobile — where you state the goal, watch plan progress, review approvals, and receive the delivery report. Run details are <b>collapsed by default and expandable</b>, never flooding the screen.", "k233": "↓ &nbsp;token-authenticated API&nbsp; ↑", "k234": "The resident service: the external API (40+ endpoints, token authentication), scheduled-task dispatch, the background-task ledger, and budget and quota enforcement. It deploys on a server, with <b>an isolated virtual environment per user</b> as the product direction.", "k235": "Agent core (Rust)", "k236": "<b>Plan-table state machine · verification chain · approval gate · sandboxed execution · replay protection · long-term memory (BM25 retrieval, corrections replace, background consolidation) · execution records</b>. All of it domain-independent: change the industry or the scenario and the core does not change a line.", "k237": "Tool layer", "k238": "General tools (files, search, browsing, execution, deterministic computation) + <b>Skills</b> workflows + <b>MCP</b> external services. Every domain ability lives in this layer, and results are read back into the execution record.", "k239": "Model layer", "k240": "OpenAI Responses / Chat as the primary, with Gemini and Claude swappable. Models and upstreams are specified explicitly in configuration and <b>secrets live only in the vault</b>; the model understands and judges — it does not testify.", "k241": "General Rust framework", "k242": "A general framework written from scratch (Axum + Tokio); the core stays general, and domain abilities plug in through Skills / MCP.", "k243": "Persistence", "k244": "PostgreSQL + SQLite (sqlx); plans, memory, ledgers, and execution records are all persisted — recoverable and reviewable.", "k245": "Memory retrieval", "k246": "BM25 keyword retrieval recalls preferences, decisions, and corrections, with dates attached; corrections replace old records.", "k247": "Behavior spec", "k248": "~940 tokens, capped at 1,500; new rules pass an ablation first, and exceeding the cap means deleting an equal weight of old rules.", "k249": "Desktop app and download", "k250": "Electron desktop app", "k251": "The desktop app’s interface layer is built and in its own repo: a light, warm theme, icon-only buttons in the input area, and <b>run information collapsed by default, expandable on demand</b> — a clean conversation normally, with plan progress, tool calls, and the acceptance process one click away. Real-data integration with the local daemon is under way. Source: <a href=\"https://github.com/moseshu/hatch-desktop\" target=\"_blank\" rel=\"noopener\">github.com/moseshu/hatch-desktop</a>.", "k252": "One product, many entry points", "k253": "Desktop, web, and mobile share one daemon and one memory: <b>wherever you assigned the work, you can see its progress and result</b>. Scheduled tasks and background sub-agents run on the server side, independent of any one device being on.", "k254": "Desktop download", "k255": "Desktop installers are <b>coming soon</b>; the download entry will appear here once they are released. Until then, the source is open: the core repo <a href=\"https://github.com/moseshu/hatch-refrence\" target=\"_blank\" rel=\"noopener\">moseshu/hatch-refrence</a> and the desktop app <a href=\"https://github.com/moseshu/hatch-desktop\" target=\"_blank\" rel=\"noopener\">moseshu/hatch-desktop</a>. To get the installer the moment it lands, write to the email below.", "k256": "Installers coming soon", "k257": "Roadmap", "k258": "The order is deliberately ungreedy: make one person’s real tasks reliable first, then talk about scale.", "k259": "NOW", "k260": "Single-user private deployment", "k261": "Responsive web + desktop, <b>driving real-task reliability all the way through</b>: the verification chain, memory boundary, approval, and replay protection each pass their targeted evaluations. Multi-user, payments, native apps, voice, and channels are all deferred.", "k262": "NEXT", "k263": "Multi-user isolation", "k264": "The agent deploys on servers with <b>a virtual environment per user</b>: data, memory, secrets, and quotas strictly isolated; MCP with TLS and per-client authentication, artifacts with quotas and revocation.", "k265": "LATER", "k266": "Client matrix and self-evolution", "k267": "Desktop, web, and mobile complete; further out, <b>self-evolution</b> — learning from its own failure suites so each class of mistake happens only once.", "k268": "Author and contact", "k269": "<b>Moses</b>, a senior AI / NLP algorithm engineer and the author of Hatch. Over a decade of development and algorithm work: LLM fine-tuning and pre-training, RAG, multimodal models, agent orchestration, and distributed training.", "k270": "Hatch is his answer to “what makes an agent actually usable”: not a demo that runs once, but <b>real tasks run repeatedly, errors that get caught, fixes that get verified, and evidence at the end</b>. If you build agents too, or want to talk about verification chains, long-term memory, approval design, or evaluation methods, write in or browse the code on GitHub.", "k271": "Core repo · <a href=\"https://github.com/moseshu/hatch-refrence\" target=\"_blank\" rel=\"noopener\">github.com/moseshu/hatch-refrence</a><br />Desktop app · <a href=\"https://github.com/moseshu/hatch-desktop\" target=\"_blank\" rel=\"noopener\">github.com/moseshu/hatch-desktop</a>", "k272": "Email", "k273": "Write an email", "copyMail": "Copy email", "dlNote": "Coming soon · download here after release", "footer": "Hatch — a general-purpose personal agent, written from scratch in Rust."};
+        var ARIA_EN = {"a1": "Page navigation", "a2": "Key numbers", "a3": "Where state comes from", "a4": "Fail-closed behavior", "a5": "The five links of the verification chain", "a6": "Ablation results", "a7": "Architecture layers"};
+        var META = {
+          zh: {
+            title: "Hatch — 通用个人智能体 | A personal agent that proves its work",
+            desc: "Hatch 是 Moses 用 Rust 从零写的通用个人智能体：能把活干完，并证明干对了。规划、长期记忆、工具与技能、主动定时、审批安全、沙箱执行、多模型，以及贯穿全程的验证链与评测体系。"
           },
-          {
-            title: "执行",
-            q: "防的是：失败了无脑重试，把同一件事提交两遍。",
-            body: "按计划逐步执行，每步留下执行记录；可拆的活分给子代理并行。失败先分类：临时故障可以重试，参数错误、权限不足这类重试也没用的直接停下来报告。防重放保证同一动作不会被重复提交——专项 120/120。"
-          },
-          {
-            title: "写后回读",
-            q: "防的是：以为写成功了，其实没写上、或写错了地方。",
-            body: "写操作之后立刻读回来核对：文件真的落盘了吗？记录真的更新了吗？内容和打算写的一致吗？状态以回读结果为准，不以「工具没报错」为准，更不以模型自述为准。"
-          },
-          {
-            title: "验收判定",
-            q: "防的是：干完了，但干的不是要的那个东西。",
-            body: "拿回读到的事实对照计划里的验收标准做判定：完整性够不够、有没有夹带、有没有漏项。判定看证据，不看模型的自我感觉。不过，就进入修复回路；判定标准本身也过评测专项。"
-          },
-          {
-            title: "交付",
-            q: "防的是：报喜不报忧，把没做完的说成做完了。",
-            body: "交付时报告的是验证过的结果：做成了什么、证据在哪、还有什么没做或做不到。完成判断由证据支撑，人只需要在异常时介入。"
+          en: {
+            title: "Hatch — A personal agent that gets the work done and proves it did it right",
+            desc: "Hatch is a general-purpose personal agent written from scratch in Rust by Moses — it gets the work done and proves it did it right, with planning, long-term memory, tools and skills, proactive scheduling, an approval gate, sandboxed execution, multiple models, and a verification chain backed by systematic evaluation."
           }
-        ];
+        };
+        var steps = {
+          zh: [
+            { title: "计划", q: "防的是：一上来就动手，干到一半才发现理解错了。", body: "动手前先落一张计划表：目标是什么、拆成哪几步、每步的验收标准是什么。长任务中途压缩上下文时，计划表是锚——目标不漂移，进度不丢失，做完一步标一步。执行中要改计划，走提议控制协议：先提议、经确认再改。" },
+            { title: "执行", q: "防的是：失败了无脑重试，把同一件事提交两遍。", body: "按计划逐步执行，每步留下执行记录；可拆的活分给子代理并行。失败先分类：临时故障可以重试，参数错误、权限不足这类重试也没用的直接停下来报告。防重放保证同一动作不会被重复提交——专项 120/120。" },
+            { title: "写后回读", q: "防的是：以为写成功了，其实没写上、或写错了地方。", body: "写操作之后立刻读回来核对：文件真的落盘了吗？记录真的更新了吗？内容和打算写的一致吗？状态以回读结果为准，不以「工具没报错」为准，更不以模型自述为准。" },
+            { title: "验收判定", q: "防的是：干完了，但干的不是要的那个东西。", body: "拿回读到的事实对照计划里的验收标准做判定：完整性够不够、有没有夹带、有没有漏项。判定看证据，不看模型的自我感觉。不过，就进入修复回路；判定标准本身也过评测专项。" },
+            { title: "交付", q: "防的是：报喜不报忧，把没做完的说成做完了。", body: "交付时报告的是验证过的结果：做成了什么、证据在哪、还有什么没做或做不到。完成判断由证据支撑，人只需要在异常时介入。" }
+          ],
+          en: [
+            { title: "Plan", q: "Guards against: diving in, then discovering halfway that the request was misunderstood.", body: "Before acting, a plan table is written down: the goal, the steps, and the acceptance criteria for each step. When a long task compacts its context, the plan table is the anchor — the goal does not drift, progress is not lost, and each finished step is marked. Changing the plan mid-execution follows the proposal-control protocol: propose first, change only after confirmation." },
+            { title: "Execute", q: "Guards against: blind retries that submit the same thing twice.", body: "Execution follows the plan step by step, each step leaving an execution record; decomposable work goes to sub-agents in parallel. Failures are classified first: transient faults may retry, while bad parameters and missing permissions stop and report. Replay protection ensures no action is ever submitted twice — targeted evaluation: 120/120." },
+            { title: "Read back", q: "Guards against: assuming the write succeeded when it never landed, or landed in the wrong place.", body: "Every write is read back immediately to check: did the file really persist? Did the record really update? Does the content match what was intended? State is whatever the read-back says — not “the tool did not error”, and certainly not the model’s own claim." },
+            { title: "Acceptance verdict", q: "Guards against: finishing something, but not the thing that was asked for.", body: "The read-back facts are judged against the plan’s acceptance criteria: completeness, stray additions, missing items. The verdict looks at evidence, not at the model’s self-assessment. Failing enters the fix loop, and the criteria themselves are covered by targeted evaluations." },
+            { title: "Deliver", q: "Guards against: reporting only the good news and calling unfinished work done.", body: "Delivery reports verified results: what was accomplished, where the evidence is, and what remains undone or impossible. The completion judgment is backed by evidence, so humans only need to step in on anomalies." }
+          ]
+        };
+
+        var lang = "zh";
+        var currentStep = 0;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        var zhHTML = {};
+        nodes.forEach(function (el) { zhHTML[el.getAttribute("data-i18n")] = el.innerHTML; });
+        var ariaNodes = document.querySelectorAll("[data-aria]");
+        var zhAria = {};
+        ariaNodes.forEach(function (el) { zhAria[el.getAttribute("data-aria")] = el.getAttribute("aria-label"); });
+
         var buttons = document.querySelectorAll(".step");
         var title = document.getElementById("panel-title");
         var q = document.getElementById("panel-q");
         var body = document.getElementById("panel-body");
+        function renderStep() {
+          var s = steps[lang][currentStep];
+          title.textContent = s.title;
+          q.textContent = s.q;
+          body.textContent = s.body;
+        }
         buttons.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var i = Number(btn.getAttribute("data-step"));
+            currentStep = Number(btn.getAttribute("data-step"));
             buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
             btn.setAttribute("aria-pressed", "true");
-            title.textContent = steps[i].title;
-            q.textContent = steps[i].q;
-            body.textContent = steps[i].body;
+            renderStep();
           });
         });
+
+        function setMeta(sel, value) {
+          var m = document.querySelector(sel);
+          if (m) m.setAttribute("content", value);
+        }
+        function applyLang(next) {
+          lang = next === "en" ? "en" : "zh";
+          document.documentElement.setAttribute("lang", lang === "en" ? "en" : "zh-CN");
+          document.body.setAttribute("data-lang", lang);
+          nodes.forEach(function (el) {
+            var key = el.getAttribute("data-i18n");
+            el.innerHTML = lang === "en" && EN[key] ? EN[key] : zhHTML[key];
+          });
+          ariaNodes.forEach(function (el) {
+            var key = el.getAttribute("data-aria");
+            el.setAttribute("aria-label", lang === "en" && ARIA_EN[key] ? ARIA_EN[key] : zhAria[key]);
+          });
+          document.title = META[lang].title;
+          setMeta('meta[name="description"]', META[lang].desc);
+          setMeta('meta[property="og:title"]', META[lang].title);
+          setMeta('meta[property="og:description"]', META[lang].desc);
+          setMeta('meta[name="twitter:title"]', META[lang].title);
+          setMeta('meta[name="twitter:description"]', META[lang].desc);
+          document.getElementById("lang-zh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+          document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          document.getElementById("copy-state").textContent = "";
+          renderStep();
+        }
+        document.getElementById("lang-zh").addEventListener("click", function () { applyLang("zh"); });
+        document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
+
+        var initial = "zh";
+        try {
+          if (new URLSearchParams(window.location.search).get("lang") === "en") initial = "en";
+        } catch (e) { /* keep default Chinese */ }
+        applyLang(initial);
 
         var copyBtn = document.getElementById("copy-mail");
         var state = document.getElementById("copy-state");
         copyBtn.addEventListener("click", function () {
           var mail = document.getElementById("mail").textContent.trim();
           function done(ok) {
-            state.textContent = ok ? "已复制：" + mail : "复制失败，请长按邮箱手动复制。";
+            if (lang === "en") state.textContent = ok ? "Copied: " + mail : "Copy failed — please long-press the email to copy it manually.";
+            else state.textContent = ok ? "已复制：" + mail : "复制失败，请长按邮箱手动复制。";
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(mail).then(function () { done(true); }, function () { done(false); });
